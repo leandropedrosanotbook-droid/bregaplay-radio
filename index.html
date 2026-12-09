@@ -216,6 +216,39 @@ nav button.on::before{content:"";position:absolute;top:0;left:-60%;width:40%;hei
 #instm .pl{font-weight:800;color:#f6c22b;margin:16px 0 0;font-size:13px;letter-spacing:1px}
 #instm button.bt{display:block;width:100%;margin-top:14px;padding:14px;border:0;border-radius:12px;background:linear-gradient(135deg,#ff4b3e,#c40d14);color:#fff;font:800 16px inherit;font-family:inherit;cursor:pointer}
 #instm button.bt.sc{background:#2a1013;border:1px solid #6a1c22}
+
+.shr{position:absolute;right:calc(26*var(--u));bottom:calc(16*var(--u));width:calc(60*var(--u));height:calc(60*var(--u));border-radius:50%;display:grid;place-items:center;padding:0;cursor:pointer;color:#e6e8ee;background:radial-gradient(circle at 35% 30%,rgba(255,255,255,.16),rgba(255,255,255,.03) 60%);border:calc(2*var(--u)) solid rgba(214,218,228,.55);box-shadow:0 0 calc(14*var(--u)) rgba(232,20,28,.55),inset 0 1px 0 rgba(255,255,255,.25);transition:transform .15s,color .2s,border-color .2s,box-shadow .2s}
+.shr::after{content:"";position:absolute;inset:-9px}
+.shr svg{width:calc(32*var(--u));height:calc(32*var(--u));min-width:13px;min-height:13px}
+.shr:active{transform:scale(.88);color:#fff;border-color:#e8141c;box-shadow:0 0 calc(24*var(--u)) rgba(232,20,28,.95)}
+.shr.ok{color:#2fd36b;border-color:#2fd36b;box-shadow:0 0 calc(22*var(--u)) rgba(47,211,107,.7)}
+.view.part{padding:calc(120*var(--u)) calc(44*var(--u)) calc(40*var(--u));text-align:left}
+.pt-head{text-align:center;margin-bottom:calc(46*var(--u))}
+.pt-kick{display:flex;align-items:center;justify-content:center;gap:calc(16*var(--u));font-size:calc(22*var(--u));font-weight:800;letter-spacing:calc(6*var(--u));color:#e8141c}
+.pt-kick i{display:block;width:calc(70*var(--u));height:calc(2*var(--u));background:linear-gradient(90deg,transparent,#e8141c)}
+.pt-kick i:last-child{background:linear-gradient(270deg,transparent,#e8141c)}
+.view.part h2.pt-title{margin:calc(14*var(--u)) 0 calc(10*var(--u));font-size:calc(92*var(--u));font-weight:900;font-style:italic;letter-spacing:calc(-2*var(--u));line-height:1;background:linear-gradient(180deg,#ffffff 10%,#c9ccd4 50%,#6f7280 100%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;filter:drop-shadow(0 calc(4*var(--u)) calc(10*var(--u)) rgba(232,20,28,.45))}
+.view.part p.pt-sub{text-shadow:0 1px 8px #000,0 0 14px #000;margin:0 auto;max-width:calc(700*var(--u));font-size:calc(28*var(--u));line-height:1.45;color:#c4c6ce}
+.pcard{position:relative;display:flex;align-items:center;gap:calc(34*var(--u));width:100%;min-height:calc(250*var(--u));margin:0 0 calc(34*var(--u));padding:calc(30*var(--u)) calc(34*var(--u));border:0;border-radius:calc(42*var(--u));color:#fff;text-align:left;font-family:inherit;cursor:pointer;overflow:hidden;background:radial-gradient(circle at 0 0,rgba(232,20,28,.32),transparent 55%),linear-gradient(135deg,rgba(24,24,30,.92),rgba(6,6,9,.95));-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:0 calc(18*var(--u)) calc(50*var(--u)) rgba(0,0,0,.65),0 0 calc(40*var(--u)) rgba(232,20,28,.28);transition:transform .15s;opacity:0;animation:pcin .6s cubic-bezier(.2,.9,.25,1) forwards}
+.pcard.alt{animation-delay:.12s;background:radial-gradient(circle at 100% 0,rgba(214,218,228,.2),transparent 55%),linear-gradient(135deg,rgba(24,24,30,.92),rgba(6,6,9,.95))}
+@keyframes pcin{from{opacity:0;transform:translateY(calc(40*var(--u)))}to{opacity:1;transform:none}}
+.pcard::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:calc(3*var(--u));background:linear-gradient(120deg,#e8141c,#d9dce4,#7c7f88,#e8141c);background-size:300% 100%;animation:pcflow 6s linear infinite;-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none}
+@keyframes pcflow{to{background-position:300% 0}}
+.pcard::after{content:"";position:absolute;top:0;left:-70%;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.16),transparent);transform:skewX(-20deg);animation:pcshine 5s ease-in-out infinite;pointer-events:none}
+.pcard.alt::after{animation-delay:1.6s}
+@keyframes pcshine{0%,55%{left:-70%}100%{left:150%}}
+.pcard:active{transform:scale(.975)}
+.pc-ico{position:relative;flex:none;width:calc(150*var(--u));height:calc(150*var(--u));border-radius:50%;display:grid;place-items:center;color:#fff;background:radial-gradient(circle at 35% 28%,#ff5a4d,#d4101a 55%,#8c070d);border:calc(4*var(--u)) solid #d9dce4;box-shadow:0 0 calc(34*var(--u)) rgba(232,20,28,.8),inset 0 calc(4*var(--u)) 0 rgba(255,255,255,.35)}
+.pc-ico::after{content:"";position:absolute;inset:calc(-18*var(--u));border-radius:50%;border:calc(3*var(--u)) solid rgba(232,20,28,.55);animation:pcpulse 2.2s ease-out infinite}
+@keyframes pcpulse{from{transform:scale(.88);opacity:1}to{transform:scale(1.18);opacity:0}}
+.pc-ico svg{width:calc(68*var(--u));height:calc(68*var(--u))}
+.pc-txt{flex:1;min-width:0;display:flex;flex-direction:column;gap:calc(10*var(--u))}
+.pc-txt b{font-size:calc(40*var(--u));font-weight:900;font-style:italic;letter-spacing:calc(-.5*var(--u));line-height:1.05;background:linear-gradient(180deg,#fff,#b9bcc6);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
+.pc-txt small{font-size:calc(24*var(--u));line-height:1.4;color:#b4b7c0;font-weight:600}
+.pc-go{flex:none;width:calc(64*var(--u));height:calc(64*var(--u));border-radius:50%;display:grid;place-items:center;color:#e8141c;background:rgba(255,255,255,.06);border:calc(2*var(--u)) solid rgba(214,218,228,.35)}
+.pc-go svg{width:calc(34*var(--u));height:calc(34*var(--u))}
+.pt-foot{display:flex;align-items:center;justify-content:center;gap:calc(18*var(--u));margin-top:calc(10*var(--u));font-size:calc(22*var(--u));font-weight:800;letter-spacing:calc(4*var(--u));color:#9da0aa}
+.pt-foot i{width:calc(10*var(--u));height:calc(10*var(--u));border-radius:50%;background:#e8141c;box-shadow:0 0 calc(10*var(--u)) #e8141c}
 </style>
 </head>
 <body>
@@ -238,6 +271,7 @@ nav button.on::before{content:"";position:absolute;top:0;left:-60%;width:40%;hei
  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M9 18V6l11-2v12.2A3 3 0 1 1 18 13V7.6L11 8.9V18a3 3 0 1 1-2-2.8z"></path></svg>
  <div class="t"><small>Agora Tocando:</small><strong id="song">Foi Você</strong><span id="artist">Banda Magníficos</span></div>
  <div class="live"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="2" fill="#fff"></circle><path d="M8 8a5.7 5.7 0 0 0 0 8M16 8a5.7 5.7 0 0 1 0 8M5 5a10 10 0 0 0 0 14M19 5a10 10 0 0 1 0 14"></path></svg>AO VIVO</div>
+ <button class="shr" id="shr" type="button" aria-label="Compartilhar a rádio" title="Compartilhar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 10.5l6.8-4M8.6 13.5l6.8 4"/></svg></button>
 </div>
 <div class="vol">
  <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M4 9h4l5-4v14l-5-4H4z"></path><path d="M16 9.5a3.5 3.5 0 0 1 0 5"></path></svg>
@@ -251,14 +285,29 @@ nav button.on::before{content:"";position:absolute;top:0;left:-60%;width:40%;hei
  <button class="sk" aria-label="Próxima" onclick="skip(1)"><svg viewBox="0 0 24 24" fill="#fff"><path d="M15.5 5H18v14h-2.5zM4 5l10.5 7L4 19z"></path></svg></button>
 </div>
 <div class="grid">
- <button class="b" onclick="openReq('pedido')"><svg class="ic" viewBox="0 0 24 24" fill="#e8141c"><path d="M9 18V6l11-2v12.2A3 3 0 1 1 18 13V7.6L11 8.9V18a3 3 0 1 1-2-2.8z"></path></svg><span>PEDIR MÚSICA</span><svg class="ch" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 6l6 6-6 6M12 6l6 6-6 6"></path></svg></button>
- <button class="b" onclick="openReq('envio')"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 18a4.5 4.5 0 0 1-.6-9A6 6 0 0 1 18 9.5 4 4 0 0 1 17.5 18"></path><path d="M12 21v-8M9 15.5l3-3 3 3"></path></svg><span>ENVIE SUA MÚSICA</span><svg class="ch" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 6l6 6-6 6M12 6l6 6-6 6"></path></svg></button>
  <a class="b s ig2" href="https://www.instagram.com/bregaplay/" target="_blank" rel="noopener"><i class="igi"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="17.3" cy="6.7" r="1" fill="#fff"></circle></svg></i><span>NOS SIGA NO INSTAGRAM</span><svg class="ch" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"></path></svg></a>
  <a class="b s wa" id="wabtn" href="#"><svg class="ic" viewBox="0 0 24 24"><path fill="#25d366" d="M12 2a10 10 0 0 0-8.6 15L2 22l5.1-1.3A10 10 0 1 0 12 2z"></path><path fill="#fff" d="M8.3 7.3c.2-.4.4-.4.6-.4h.5c.2 0 .4 0 .5.4l.7 1.7c0 .2 0 .4-.1.5l-.4.5c-.1.1-.2.3-.1.5a6 6 0 0 0 2.9 2.5c.2.1.4.1.5-.1l.6-.8c.1-.2.3-.2.5-.1l1.6.8c.2.1.3.2.3.4 0 .5-.2 1.2-.9 1.5-.6.3-1.5.4-3.1-.3a8.700 8.700 0 0 1-4-3.600c-.8-1.200-1-2.200-.4-3.100z"></path></svg><span>FALE CONOSCO NO WHATSAPP</span><svg class="ch" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"></path></svg></a>
 </div>
 <section class="slider" id="slider" aria-label="Parceiros e publicidade"></section>
 </div>
-<div class="view" id="v-participar"><h2>PARTICIPAR</h2><p>Peça sua música, envie seu brega e fale com a gente. A rádio é feita com você!</p></div>
+<div class="view part" id="v-participar">
+ <div class="pt-head">
+  <div class="pt-kick"><i></i>SUA VOZ NA RÁDIO<i></i></div>
+  <h2 class="pt-title">PARTICIPAR</h2>
+  <p class="pt-sub">Faça parte da programação da BregaPlay. Escolha como quer participar:</p>
+ </div>
+ <button class="pcard" type="button" onclick="openReq('pedido')">
+  <span class="pc-ico"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M9 18V6l11-2v12.2A3 3 0 1 1 18 13V7.6L11 8.9V18a3 3 0 1 1-2-2.8z"/></svg></span>
+  <span class="pc-txt"><b>PEDIR MÚSICA</b><small>Peça o seu brega favorito e mande um alô para a galera.</small></span>
+  <span class="pc-go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 6l6 6-6 6M12 6l6 6-6 6"/></svg></span>
+ </button>
+ <button class="pcard alt" type="button" onclick="openReq('envio')">
+  <span class="pc-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 18a4.5 4.5 0 0 1-.6-9A6 6 0 0 1 18 9.5 4 4 0 0 1 17.5 18"/><path d="M12 21v-8M9 15.5l3-3 3 3"/></svg></span>
+  <span class="pc-txt"><b>ENVIAR SUA MÚSICA</b><small>Mande o link da sua música para a nossa equipe ouvir e tocar na rádio.</small></span>
+  <span class="pc-go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 6l6 6-6 6M12 6l6 6-6 6"/></svg></span>
+ </button>
+ <div class="pt-foot"><span>MÚSICA</span><i></i><span>CULTURA</span><i></i><span>CONEXÃO</span></div>
+</div>
 <div class="view" id="v-contato"><h2>CONTATO</h2><p>Fale com a BregaPlay pelo WhatsApp ou pelo Instagram.</p></div>
 <nav>
  <button class="on" data-t="radio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="1.6" fill="currentColor"></circle><path d="M8.5 4.500a5 5 0 0 0 0 7M15.500 4.500a5 5 0 0 1 0 7M5.800 2a8.700 8.700 0 0 0 0 12M18.200 2a8.700 8.700 0 0 1 0 12M12 10l-5 12M12 10l5 12M8.500 17h7"></path></svg><span>RÁDIO</span></button>
@@ -667,6 +716,39 @@ if(btn)btn.addEventListener('click',async function(){
   document.getElementById('drawer').classList.remove('open');
   if(dp){try{dp.prompt();await dp.userChoice}catch(e){}dp=null;return}
   sheet();
+});
+})();
+</script>
+<script>
+(function(){
+var LINK='https://bregaplay-radio.vercel.app/';
+var MSG='🎶 Tá ligado na BregaPlay? O bregão pernambucano tem casa! ❤️🔥 Ouça nossa rádio ao vivo e compartilhe com a galera: '+LINK;
+var b=document.getElementById('shr');if(!b)return;
+var ICON=b.innerHTML,CHECK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.500"/></svg>';
+function confirmCopy(){
+  b.classList.add('ok');b.innerHTML=CHECK;
+  if(window.toast)toast('Link copiado ✔');
+  setTimeout(function(){b.classList.remove('ok');b.innerHTML=ICON},1800);
+}
+function legacyCopy(){
+  var t=document.createElement('textarea');t.value=LINK;t.setAttribute('readonly','');t.style.cssText='position:fixed;top:0;left:0;opacity:0';
+  document.body.appendChild(t);t.focus();t.select();t.setSelectionRange(0,t.value.length);
+  var ok=false;try{ok=document.execCommand('copy')}catch(e){}
+  document.body.removeChild(t);return ok;
+}
+async function copyLink(){
+  var ok=false;
+  try{if(navigator.clipboard&&navigator.clipboard.writeText){await navigator.clipboard.writeText(LINK);ok=true}}catch(e){ok=false}
+  if(!ok)ok=legacyCopy();
+  if(ok)confirmCopy();
+  else if(window.toast)toast('Copie o link: '+LINK);
+}
+b.addEventListener('click',async function(){
+  if(navigator.share){
+    try{await navigator.share({title:'BregaPlay Rádio Web',text:MSG});return}
+    catch(e){if(e&&e.name==='AbortError')return}
+  }
+  copyLink();
 });
 })();
 </script>
