@@ -266,6 +266,33 @@ nav button.on::before{content:"";position:absolute;top:0;left:-60%;width:40%;hei
 nav{bottom:calc(calc(24*var(--u)) + env(safe-area-inset-bottom,0px));height:calc(130*var(--u));padding:calc(11*var(--u))}
 nav button{font-size:calc(23*var(--u))}
 nav button svg{width:calc(52*var(--u));height:calc(52*var(--u))}
+
+.np-cover{position:relative;flex:none;width:calc(112*var(--u));height:calc(112*var(--u));border-radius:calc(22*var(--u));overflow:hidden;background:#000;border:calc(2.5*var(--u)) solid rgba(214,218,228,.55);box-shadow:0 0 calc(18*var(--u)) rgba(232,20,28,.45)}
+.np-cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .7s ease}
+.np-cover img.on{opacity:1}
+.now{gap:calc(28*var(--u))}
+.t{flex:1;min-width:0;margin-right:calc(196*var(--u))}
+.mq{overflow:hidden;white-space:nowrap}
+.mq strong,.mq span{display:inline-block;white-space:nowrap}
+.mq .run{animation:mqs 10s ease-in-out infinite alternate}
+@keyframes mqs{0%,18%{transform:translateX(0)}82%,100%{transform:translateX(var(--d,0px))}}
+.live.on{background:var(--red)}
+.live.on svg{animation:lvp 1.4s ease-in-out infinite}
+@keyframes lvp{50%{opacity:.35}}
+.live.wait{background:#a8740a}
+.live.err{background:#33080b;box-shadow:inset 0 0 0 calc(2*var(--u)) #e8141c}
+.live.off{background:#2b2b31;color:#d3d3da}
+.eq,.eq.l,.eq.r{clip-path:none;background:none;display:flex;align-items:flex-end;gap:calc(7*var(--u));opacity:1;filter:drop-shadow(0 0 calc(8*var(--u)) rgba(232,20,28,.65))}
+.eq i{display:block;flex:1;height:6%;border-radius:calc(3*var(--u));background:linear-gradient(0deg,#9d0a11,#e8141c 55%,#ff6a3d);-webkit-mask:repeating-linear-gradient(0deg,#000 0 calc(10*var(--u)),transparent calc(10*var(--u)) calc(14*var(--u)));mask:repeating-linear-gradient(0deg,#000 0 calc(10*var(--u)),transparent calc(10*var(--u)) calc(14*var(--u)))}
+.sk:disabled{opacity:.38;cursor:default}
+.tap-wrap{position:relative;z-index:3;display:flex;justify-content:center}
+.tap[hidden]{display:none}
+.tap{display:flex;align-items:center;gap:calc(16*var(--u));height:calc(84*var(--u));margin:calc(2*var(--u)) 0 calc(6*var(--u));padding:0 calc(34*var(--u)) 0 calc(14*var(--u));border:calc(2.5*var(--u)) solid rgba(214,218,228,.7);border-radius:calc(60*var(--u));color:#fff;cursor:pointer;font-family:inherit;font-weight:800;font-size:calc(23*var(--u));letter-spacing:calc(1.5*var(--u));background:linear-gradient(135deg,#ff4b3e,#c40d14);box-shadow:0 0 calc(30*var(--u)) rgba(232,20,28,.8);animation:tapin .5s cubic-bezier(.2,.9,.25,1),tappulse 2s ease-in-out .5s infinite}
+@keyframes tapin{from{opacity:0;transform:translateY(calc(14*var(--u)))}}
+@keyframes tappulse{50%{box-shadow:0 0 calc(46*var(--u)) rgba(232,20,28,1)}}
+.tap:active{transform:scale(.96)}
+.tap-ic{width:calc(58*var(--u));height:calc(58*var(--u));border-radius:50%;display:grid;place-items:center;background:rgba(0,0,0,.35)}
+.tap-ic svg{width:calc(28*var(--u));height:calc(28*var(--u));min-width:11px;min-height:11px}
 </style>
 </head>
 <body>
@@ -285,9 +312,9 @@ nav button svg{width:calc(52*var(--u));height:calc(52*var(--u))}
  <div class="core"><img src="/img/logo.jpg" alt="BregaPlay Rádio Web"></div>
 </div>
 <div class="now">
- <svg viewBox="0 0 24 24" fill="currentColor"><path d="M9 18V6l11-2v12.2A3 3 0 1 1 18 13V7.6L11 8.9V18a3 3 0 1 1-2-2.8z"></path></svg>
- <div class="t"><small>Agora Tocando:</small><strong id="song">Foi Você</strong><span id="artist">Banda Magníficos</span></div>
- <div class="live"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="2" fill="#fff"></circle><path d="M8 8a5.7 5.7 0 0 0 0 8M16 8a5.7 5.7 0 0 1 0 8M5 5a10 10 0 0 0 0 14M19 5a10 10 0 0 1 0 14"></path></svg>AO VIVO</div>
+ <div class="np-cover" id="npCover"><img class="on" src="/img/logo.jpg" alt="" decoding="async"><img alt="" decoding="async"></div>
+ <div class="t"><small>Agora Tocando:</small><div class="mq"><strong id="song">BregaPlay Ao Vivo</strong></div><div class="mq"><span id="artist">Carregando informações…</span></div></div>
+ <div class="live off" id="liveBadge"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="2" fill="#fff"></circle><path d="M8 8a5.7 5.7 0 0 0 0 8M16 8a5.7 5.7 0 0 1 0 8M5 5a10 10 0 0 0 0 14M19 5a10 10 0 0 1 0 14"></path></svg><span id="liveTx">AO VIVO</span></div>
  <button class="shr" id="shr" type="button" aria-label="Compartilhar a rádio" title="Compartilhar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 10.5l6.8-4M8.6 13.5l6.8 4"/></svg></button>
 </div>
 <div class="vol">
@@ -297,10 +324,11 @@ nav button svg{width:calc(52*var(--u));height:calc(52*var(--u))}
 </div>
 <div class="ctrl">
  <div class="eq l"></div><div class="eq r"></div>
- <button class="sk" aria-label="Anterior" onclick="skip(-1)"><svg viewBox="0 0 24 24" fill="#fff"><path d="M6 5h2.5v14H6zM20 5v14L9.5 12z"></path></svg></button>
- <button class="pp" id="pp" aria-label="Pausar"><i><svg id="ppi" viewBox="0 0 24 24" fill="#fff"><path d="M7 4h4v16H7zM13 4h4v16h-4z"></path></svg></i></button>
- <button class="sk" aria-label="Próxima" onclick="skip(1)"><svg viewBox="0 0 24 24" fill="#fff"><path d="M15.5 5H18v14h-2.5zM4 5l10.5 7L4 19z"></path></svg></button>
+ <button class="sk" aria-label="Anterior (indisponível na transmissão ao vivo)" title="Transmissão ao vivo" disabled><svg viewBox="0 0 24 24" fill="#fff"><path d="M6 5h2.5v14H6zM20 5v14L9.5 12z"></path></svg></button>
+ <button class="pp" id="pp" aria-label="Tocar"><i><svg id="ppi" viewBox="0 0 24 24" fill="#fff"><path d="M7 4l13 8-13 8z"></path></svg></i></button>
+ <button class="sk" aria-label="Próxima (indisponível na transmissão ao vivo)" title="Transmissão ao vivo" disabled><svg viewBox="0 0 24 24" fill="#fff"><path d="M15.5 5H18v14h-2.5zM4 5l10.5 7L4 19z"></path></svg></button>
 </div>
+<div class="tap-wrap"><button class="tap" id="tapPlay" type="button" hidden><span class="tap-ic"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5l12 7-12 7z"></path></svg></span><span id="tapTx">TOQUE PARA OUVIR A BREGAPLAY</span></button></div>
 <div class="grid">
  <a class="b s ig2" href="https://www.instagram.com/bregaplay/" target="_blank" rel="noopener"><i class="igi"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="17.3" cy="6.7" r="1" fill="#fff"></circle></svg></i><span>NOS SIGA NO INSTAGRAM</span><svg class="ch" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"></path></svg></a>
  <a class="b s wa" id="wabtn" href="#"><svg class="ic" viewBox="0 0 24 24"><path fill="#25d366" d="M12 2a10 10 0 0 0-8.6 15L2 22l5.1-1.3A10 10 0 1 0 12 2z"></path><path fill="#fff" d="M8.3 7.3c.2-.4.4-.4.6-.4h.5c.2 0 .4 0 .5.4l.7 1.7c0 .2 0 .4-.1.5l-.4.5c-.1.1-.2.3-.1.5a6 6 0 0 0 2.9 2.5c.2.1.4.1.5-.1l.6-.8c.1-.2.3-.2.5-.1l1.6.8c.2.1.3.2.3.4 0 .5-.2 1.2-.9 1.5-.6.3-1.5.4-3.1-.3a8.700 8.700 0 0 1-4-3.600c-.8-1.200-1-2.200-.4-3.100z"></path></svg><span>FALE CONOSCO NO WHATSAPP</span><svg class="ch" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"></path></svg></a>
@@ -350,42 +378,268 @@ nav button svg{width:calc(52*var(--u));height:calc(52*var(--u))}
 </div>
 <script type="application/json" id="pdata">{"interval":5,"items":[],"whatsapp":"","stream":""}</script>
 <script>
-var STREAM = ""; // coloque aqui a URL do streaming da rádio (ex.: https://servidor/stream)
-var songs = [["Foi Você","Banda Magníficos"],["Amor de Verdade","Banda Magníficos"],["Saudade Danada","Brega Play Hits"],["Coração Partido","Brega Play Hits"]];
-var idx = 0, playing = true, audio = null;
-var app = document.getElementById("app"), ppi = document.getElementById("ppi");
-var P = "M7 4h4v16H7zM13 4h4v16h-4z", PL = "M7 4l13 8-13 8z";
+var app=document.getElementById("app");
 function toast(m){var t=document.getElementById("toast");t.textContent=m;t.classList.add("show");clearTimeout(t._h);t._h=setTimeout(function(){t.classList.remove("show")},1800)}
-function render(){
-  document.getElementById("song").textContent = songs[idx][0];
-  document.getElementById("artist").textContent = songs[idx][1];
-  ppi.firstElementChild.setAttribute("d", playing ? P : PL);
-  app.classList.toggle("playing", playing);
-}
-function skip(d){idx=(idx+d+songs.length)%songs.length;render()}
-document.getElementById("pp").onclick=function(){
-  if(STREAM&&!audio){
-    try{audio=new Audio(STREAM);audio.volume=vol.value/100;var pr=audio.play();if(pr&&pr.catch)pr.catch(function(){})}catch(e){}
-    playing=true;render();return;
-  }
-  playing=!playing;
-  if(audio){try{playing?audio.play():audio.pause()}catch(e){}}
-  render();
-};
-var vol=document.getElementById("vol");
-function setVol(){vol.style.setProperty("--v",vol.value+"%");if(audio)audio.volume=vol.value/100}
-vol.oninput=setVol;setVol();
 document.querySelectorAll("nav button").forEach(function(b){b.onclick=function(){
   document.querySelectorAll("nav button").forEach(function(x){x.classList.toggle("on",x===b)});
   var t=b.dataset.t;
   document.getElementById("v-radio").style.display = t==="radio"?"block":"none";
   ["participar","contato"].forEach(function(n){document.getElementById("v-"+n).style.display=t===n?"block":"none"});
 }});
-render();
+
+/* ===== Player da BregaPlay: áudio real, metadados SHOUTcast, capa e equalizador ===== */
+(function(){
+var $=function(i){return document.getElementById(i)};
+var ppBtn=$("pp"),ppi=$("ppi"),vol=$("vol"),tap=$("tapPlay"),tapTx=$("tapTx"),liveB=$("liveBadge"),liveTx=$("liveTx");
+var P="M7 4h4v16H7zM13 4h4v16h-4z",PL="M7 4l13 8-13 8z";
+var LOGO="/img/logo.jpg";
+var IOS=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
+var REDUCE=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
+var BP=window.BP={};
+var STREAM="",cfg={},started=false;
+var audio=null,state="idle",intent=false,retries=0,retryT=null,stallT=null,corsOK=false,everPlayed=false,resumeOnline=false;
+var ctx=null,an=null,srcNode=null,fbuf=null;
+var meta={has:false,title:"",artist:"",loaded:false};
+
+/* ---------- estado visual ---------- */
+function setState(s){
+  state=s;
+  app.classList.toggle("playing",s==="playing");
+  var busy=(s==="playing"||s==="connecting");
+  ppi.firstElementChild.setAttribute("d",busy?P:PL);
+  ppBtn.setAttribute("aria-label",busy?"Pausar":"Tocar");
+  var L={playing:["AO VIVO","on"],connecting:["CONECTANDO…","wait"],error:["SEM SINAL","err"],idle:[STREAM?"PAUSADO":"OFFLINE","off"],paused:["PAUSADO","off"],blocked:["PAUSADO","off"]}[s]||["PAUSADO","off"];
+  liveTx.textContent=L[0];liveB.className="live "+L[1];
+  if(s==="blocked"||s==="error"){
+    tapTx.textContent=s==="blocked"?"TOQUE PARA OUVIR A BREGAPLAY":"SEM CONEXÃO · TOQUE PARA TENTAR DE NOVO";
+    tap.hidden=false;
+  }else tap.hidden=true;
+  eqSync();mediaSession();
+}
+
+/* ---------- áudio ---------- */
+function makeAudio(){
+  if(audio)return audio;
+  audio=new Audio();audio.preload="none";audio.setAttribute("playsinline","");
+  if(corsOK&&!IOS)audio.crossOrigin="anonymous";
+  audio.volume=vol.value/100;
+  audio.addEventListener("playing",function(){
+    clearTimeout(stallT);clearTimeout(retryT);retries=0;everPlayed=true;
+    setState("playing");hookAnalyser();pollMeta();
+  });
+  audio.addEventListener("waiting",function(){
+    if(!intent)return;
+    setState("connecting");clearTimeout(stallT);
+    stallT=setTimeout(function(){if(intent&&state==="connecting")handleError()},12000);
+  });
+  audio.addEventListener("pause",function(){
+    if(!audio.getAttribute("src"))return; // desmontagem nossa
+    intent=false;clearTimeout(stallT);setState("paused");
+  });
+  audio.addEventListener("error",function(){if(audio.getAttribute("src"))handleError()});
+  audio.addEventListener("ended",function(){if(audio.getAttribute("src"))handleError()});
+  return audio;
+}
+function teardown(){
+  clearTimeout(stallT);
+  if(!audio)return;
+  try{audio.pause()}catch(e){}
+  audio.removeAttribute("src");try{audio.load()}catch(e){}
+}
+function startStream(){
+  if(!STREAM)return;
+  var a=makeAudio();
+  if(a.getAttribute("src")===STREAM&&!a.paused)return; // nunca abre duas transmissões
+  clearTimeout(retryT);intent=true;
+  a.src=STREAM;
+  setState("connecting");
+  var p;try{p=a.play()}catch(e){p=null}
+  if(p&&p.catch)p.catch(function(e){
+    if(!e)return;
+    if(e.name==="NotAllowedError"){intent=false;teardown();setState("blocked")}
+    else if(e.name==="AbortError"){/* interrompido por nova carga */}
+    else handleError();
+  });
+}
+function handleError(){
+  if(!intent)return;
+  clearTimeout(stallT);
+  if(audio&&audio.crossOrigin==="anonymous"&&!everPlayed){ // CORS recusado: volta ao modo simples
+    corsOK=false;try{sessionStorage.setItem("bp_cors:"+STREAM,"0")}catch(e){}
+    teardown();audio=null;an=null;srcNode=null;startStream();return;
+  }
+  if(retries>=5){intent=false;teardown();setState("error");return}
+  retries++;setState("connecting");teardown();
+  retryT=setTimeout(function(){if(intent)startStream()},Math.min(2000*retries,8000));
+}
+function userPlay(){retries=0;gestureCtx();startStream()}
+function userPause(){intent=false;clearTimeout(retryT);teardown();setState("paused")}
+ppBtn.onclick=function(){
+  if(!STREAM){toast("Streaming ainda não configurado");return}
+  (state==="playing"||state==="connecting")?userPause():userPlay();
+};
+tap.onclick=function(){userPlay()};
+vol.oninput=function(){vol.style.setProperty("--v",vol.value+"%");if(audio)audio.volume=vol.value/100};
+vol.style.setProperty("--v",vol.value+"%");
+window.addEventListener("offline",function(){if(intent){resumeOnline=true;clearTimeout(stallT);teardown();setState("error")}});
+window.addEventListener("online",function(){if(resumeOnline){resumeOnline=false;retries=0;intent=true;startStream()}});
+
+/* ---------- análise de áudio (só quando o servidor libera CORS) ---------- */
+function gestureCtx(){
+  if(!corsOK||IOS||ctx)return;
+  try{var AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;ctx=new AC();
+    ctx.onstatechange=function(){if(ctx.state==="suspended"&&state==="playing")ctx.resume().catch(function(){})};
+    ctx.resume().catch(function(){})}catch(e){ctx=null}
+}
+function hookAnalyser(){
+  if(an||!ctx||!audio||audio.crossOrigin!=="anonymous")return;
+  if(ctx.state!=="running")return; // nunca liga o áudio a um contexto parado (ficaria mudo)
+  try{srcNode=ctx.createMediaElementSource(audio);an=ctx.createAnalyser();an.fftSize=256;an.smoothingTimeConstant=.8;
+    srcNode.connect(an);an.connect(ctx.destination);fbuf=new Uint8Array(an.frequencyBinCount)}catch(e){an=null}
+}
+document.addEventListener("pointerdown",function(){if(state==="playing"){gestureCtx();if(ctx&&ctx.state==="suspended")ctx.resume().then(hookAnalyser).catch(function(){});else hookAnalyser()}},{passive:true});
+
+/* ---------- equalizador ---------- */
+var EQN=10,eqBars=[],eqVals=[],eqRaf=null;
+(function(){
+  ["l","r"].forEach(function(side){
+    var c=document.querySelector(".eq."+side);if(!c)return;c.textContent="";
+    for(var i=0;i<EQN;i++){var b=document.createElement("i");c.appendChild(b);eqBars.push({el:b,side:side,k:side==="l"?EQN-1-i:i})}
+  });
+  for(var i=0;i<EQN;i++)eqVals[i]=0;
+})();
+function eqPaint(){eqBars.forEach(function(b){var v=Math.max(.06,eqVals[b.k]);b.el.style.height=(v*100).toFixed(1)+"%"})}
+function eqTarget(k,t){
+  if(an){
+    var bins=fbuf.length,i0=Math.floor(Math.pow(k/EQN,1.5)*bins*.8)+1,i1=Math.max(i0+1,Math.floor(Math.pow((k+1)/EQN,1.5)*bins*.8)+1),s=0;
+    for(var i=i0;i<i1;i++)s+=fbuf[i];
+    return Math.min(1,Math.pow(s/((i1-i0)*255),.85)*1.35);
+  }
+  var beat=Math.pow(Math.max(0,Math.sin(t/1000*Math.PI*2*1.9)),5)*(0.5-k*.03);
+  return .3+.22*Math.sin(t/330+k*1.37)+.16*Math.sin(t/170+k*2.3+1)+.1*Math.sin(t/95+k*3.1)+beat;
+}
+function eqLoop(t){
+  var playing=state==="playing",mx=0;
+  if(an&&playing)an.getByteFrequencyData(fbuf);
+  for(var k=0;k<EQN;k++){
+    var tg=playing?Math.max(.08,Math.min(1,eqTarget(k,t))):0;
+    eqVals[k]+=(tg-eqVals[k])*(tg>eqVals[k]?.55:.14);
+    if(eqVals[k]>mx)mx=eqVals[k];
+  }
+  eqPaint();
+  if(playing||mx>.07)eqRaf=requestAnimationFrame(eqLoop);else{eqRaf=null;for(var j=0;j<EQN;j++)eqVals[j]=0;eqPaint()}
+}
+function eqSync(){
+  if(REDUCE){for(var k=0;k<EQN;k++)eqVals[k]=state==="playing"?.45:0;eqPaint();return}
+  if(!eqRaf&&(state==="playing"||eqVals.some(function(v){return v>.07})))eqRaf=requestAnimationFrame(eqLoop);
+}
+eqPaint();
+
+/* ---------- música atual (SHOUTcast via /api/nowplaying) ---------- */
+var metaT=null,metaFails=0,lastKey="",coverReq=0;
+var elSong=$("song"),elArtist=$("artist");
+function marquee(el){
+  el.classList.remove("run");el.style.removeProperty("--d");
+  requestAnimationFrame(function(){var w=el.parentElement.clientWidth,s=el.scrollWidth;if(s>w+2){el.style.setProperty("--d",(w-s)+"px");el.classList.add("run")}});
+}
+function showMeta(m){
+  meta=m;
+  var key=m.has?(m.artist+"|"+m.title):"";
+  elSong.textContent=m.has?m.title:"BregaPlay Ao Vivo";
+  elArtist.textContent=m.has?(m.artist||"BregaPlay Rádio Web"):(m.loaded?"Informações da música indisponíveis":"Carregando informações…");
+  marquee(elSong);marquee(elArtist);
+  if(key!==lastKey){lastKey=key;loadCover(m)}
+  mediaSession();
+}
+function pollMeta(){
+  clearTimeout(metaT);
+  if(!STREAM)return;
+  var iv=Math.min(60,Math.max(5,+cfg.metaInterval||12))*1000;
+  var next=function(){metaT=setTimeout(pollMeta,iv)};
+  if(document.hidden&&state!=="playing"){next();return}
+  fetch("/api/nowplaying",{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){
+    metaFails=0;
+    if(j&&j.ok&&j.has)showMeta({has:true,title:j.title,artist:j.artist||"",loaded:true});
+    else showMeta({has:false,title:"",artist:"",loaded:true});
+  }).catch(function(){
+    metaFails++;
+    if(metaFails>=2)showMeta({has:false,title:"",artist:"",loaded:true}); // nunca deixa dado velho como atual
+  }).then(next);
+}
+document.addEventListener("visibilitychange",function(){if(!document.hidden&&STREAM)pollMeta()});
+
+/* ---------- capa ---------- */
+var cvA=$("npCover")&&$("npCover").children[0],cvB=$("npCover")&&$("npCover").children[1],cvCur="";
+function setCover(url){
+  if(url===cvCur||!cvA)return;cvCur=url;
+  var show=cvA.classList.contains("on")?cvB:cvA,hide=show===cvA?cvB:cvA;
+  show.onload=function(){show.classList.add("on");hide.classList.remove("on")};
+  show.onerror=function(){if(url!==LOGO){cvCur="";setCover(LOGO)}};
+  show.src=url;
+}
+function cacheGet(k){try{var v=JSON.parse(localStorage.getItem("bp_cv:"+k)||"null");if(v&&Date.now()-v.t<6*864e5)return v}catch(e){}return null}
+function cachePut(k,u){try{localStorage.setItem("bp_cv:"+k,JSON.stringify({u:u,t:Date.now()}))}catch(e){}}
+function loadCover(m){
+  var id=++coverReq;
+  if(!m.has||!m.artist||cfg.covers===false){setCover(LOGO);return}
+  var k=(m.artist+"|"+m.title).toLowerCase(),c=cacheGet(k);
+  if(c){setCover(c.u||LOGO);return}
+  fetch("/api/cover?artist="+encodeURIComponent(m.artist)+"&title="+encodeURIComponent(m.title)).then(function(r){return r.json()}).then(function(j){
+    if(id!==coverReq)return; // a música já mudou
+    var u=j&&j.url?j.url:"";
+    if(j&&j.reason!=="erro")cachePut(k,u);
+    if(!u){setCover(LOGO);return}
+    var im=new Image();im.onload=function(){if(id===coverReq)setCover(u)};im.onerror=function(){if(id===coverReq)setCover(LOGO)};im.src=u;
+  }).catch(function(){if(id===coverReq)setCover(LOGO)});
+}
+
+/* ---------- tela de bloqueio / notificação do celular ---------- */
+function mediaSession(){
+  if(!("mediaSession" in navigator)||typeof MediaMetadata==="undefined")return;
+  try{
+    var art=cvCur&&cvCur!==LOGO?cvCur:location.origin+"/icons/icon-512.png";
+    navigator.mediaSession.metadata=new MediaMetadata({title:meta.has?meta.title:"BregaPlay Ao Vivo",artist:meta.has?(meta.artist||"BregaPlay"):"BregaPlay Rádio Web",album:"BregaPlay",artwork:[{src:art,sizes:"512x512"}]});
+    navigator.mediaSession.playbackState=state==="playing"?"playing":"paused";
+  }catch(e){}
+}
+if("mediaSession" in navigator){try{
+  navigator.mediaSession.setActionHandler("play",function(){userPlay()});
+  navigator.mediaSession.setActionHandler("pause",function(){userPause()});
+  navigator.mediaSession.setActionHandler("stop",function(){userPause()});
+}catch(e){}}
+
+/* ---------- configuração (vem do painel ADM via /api/config) ---------- */
+function probeCors(){return new Promise(function(res){
+  var key="bp_cors:"+STREAM;
+  try{var v=sessionStorage.getItem(key);if(v!==null){corsOK=v==="1";return res()}}catch(e){}
+  if(!window.fetch||IOS){corsOK=false;return res()}
+  var ac=window.AbortController?new AbortController():null,done=false;
+  function fin(ok){if(done)return;done=true;clearTimeout(to);corsOK=ok;try{sessionStorage.setItem(key,ok?"1":"0")}catch(e){}if(ac)try{ac.abort()}catch(e){}res()}
+  var to=setTimeout(function(){fin(false)},2500);
+  fetch(STREAM,{method:"HEAD",mode:"cors",cache:"no-store",signal:ac?ac.signal:undefined}).then(function(r){fin(!!r)}).catch(function(){fin(false)});
+})}
+BP.config=function(c){
+  cfg=c||{};
+  var s=(cfg.stream&&/^https:\/\//i.test(cfg.stream))?cfg.stream:"";
+  var changed=s!==STREAM;STREAM=s;window.STREAM=s;
+  if(!s){if(audio){intent=false;teardown()}clearTimeout(metaT);setState("idle");showMeta({has:false,title:"",artist:"",loaded:true});return}
+  if(!started){
+    started=true;pollMeta();
+    probeCors().then(function(){startStream()}); // tenta tocar sozinho; se o navegador bloquear, mostra o botão
+  }else if(changed){
+    var was=intent;if(audio){intent=false;teardown();audio=null;an=null;srcNode=null}
+    probeCors().then(function(){if(was)startStream();else setState("paused")});pollMeta();
+  }else pollMeta();
+};
+BP.state=function(){return state};
+BP.mode=function(){return{cors:corsOK,analyser:!!an,reduced:REDUCE}};
+showMeta({has:false,title:"",artist:"",loaded:false});
+setState("idle");
+})();
 </script>
 <script>
 (function(){
-var DATA={interval:5,items:[],whatsapp:'',stream:''};
+var DATA={interval:5,items:[],whatsapp:'',stream:'',sid:'1',metaInterval:12,covers:true};
 try{DATA=Object.assign(DATA,JSON.parse(document.getElementById('pdata').textContent)||{})}catch(e){}
 var draft=null,cur=0,timer=null,tab='slides',inbox=[],inboxState='idle',poll=null,form=null;
 var TOKEN='';try{TOKEN=sessionStorage.getItem('bp_tok')||''}catch(e){}
@@ -403,7 +657,7 @@ async function api(path,opt){
     return{ok:r.ok,status:r.status,data:j}}
   catch(e){return{ok:false,status:0,data:null}}
 }
-function applyStream(){if(DATA.stream&&/^https:\/\//.test(DATA.stream))window.STREAM=DATA.stream}
+function applyStream(){if(window.BP&&BP.config)BP.config(DATA)}
 
 /* ---------- slide da tela inicial ---------- */
 function renderSlider(){
@@ -528,6 +782,26 @@ function renderConfigTab(w){
   cs.appendChild(si);
   cs.appendChild(el('p',{class:'hint',text:'Endereço do áudio ao vivo (MP3/AAC). O botão de play do app passa a tocar essa rádio.',style:'margin:8px 0 0'}));
   w.appendChild(cs);
+  var cm=el('div',{class:'card'});
+  cm.appendChild(el('h2',{text:'Música atual e capa',style:'font-size:15px;color:#fff;margin:0 0 4px'}));
+  cm.appendChild(el('label',{text:'Identificador do stream no SHOUTcast (SID)'}));
+  var sidI=el('input',{type:'text',inputmode:'numeric',maxlength:'3',value:String(draft.sid||'1')});sidI.onchange=function(){draft.sid=(sidI.value.replace(/\D/g,'').slice(0,3))||'1';sidI.value=draft.sid};
+  cm.appendChild(sidI);
+  cm.appendChild(el('label',{text:'Atualizar a música a cada (segundos, de 5 a 60)'}));
+  var miI=el('input',{type:'number',min:'5',max:'60',value:String(draft.metaInterval||12)});miI.onchange=function(){draft.metaInterval=Math.min(60,Math.max(5,+miI.value||12));miI.value=draft.metaInterval};
+  cm.appendChild(miI);
+  var cl=el('label',{style:'display:flex;gap:8px;align-items:center;margin-top:12px;font-size:13.5px;color:#ddd'}),cb2=el('input',{type:'checkbox'});cb2.checked=draft.covers!==false;cb2.onchange=function(){draft.covers=cb2.checked};
+  cl.appendChild(cb2);cl.appendChild(document.createTextNode('Buscar a capa da música automaticamente'));cm.appendChild(cl);
+  var tb=el('button',{text:'Testar leitura da música agora',style:'margin-top:12px;width:100%;padding:12px'});
+  var out=el('p',{class:'hint',style:'margin:8px 0 0;white-space:pre-wrap;word-break:break-word'});
+  tb.onclick=async function(){
+    tb.disabled=true;out.textContent='Testando… (usa o streaming que já está salvo)';
+    var r=await api('/api/nowplaying?debug=1');tb.disabled=false;
+    if(!r.ok||!r.data){out.textContent='Não foi possível testar agora.';return}
+    var d=r.data,lines=(d.attempts||[]).map(function(a){return (a.ok?'✔ ':'✖ ')+a.id+(a.ok?(' → "'+(a.raw||'(sem música no momento)')+'"'):(' ('+(a.error||'falhou')+')'))});
+    out.textContent=(d.ok?('Funcionou com: '+d.method+'\nLido do servidor: '+(d.raw||'(nenhuma música no momento)')+'\n\n'):'Nenhum método de leitura respondeu.\n\n')+lines.join('\n');
+  };
+  cm.appendChild(tb);cm.appendChild(out);w.appendChild(cm);
   var c2=el('div',{class:'card'});
   c2.appendChild(el('label',{text:'Tempo de cada slide (segundos)'}));
   var inp=el('input',{type:'number',min:'2',max:'30',value:String(draft.interval||5)});inp.onchange=function(){draft.interval=Math.min(30,Math.max(2,+inp.value||5))};
@@ -626,7 +900,7 @@ function logout(){TOKEN='';try{sessionStorage.removeItem('bp_tok')}catch(e){}clo
 async function enterAdm(){
   var r=await api('/api/config?all=1');
   if(r.status===401||!TOKEN){renderLogin('Sessão expirada. Entre novamente.');return}
-  draft=JSON.parse(JSON.stringify(Object.assign({interval:5,whatsapp:'',stream:'',items:[]},r.ok&&r.data?r.data:DATA)));
+  draft=JSON.parse(JSON.stringify(Object.assign({interval:5,whatsapp:'',stream:'',sid:'1',metaInterval:12,covers:true,items:[]},r.ok&&r.data?r.data:DATA)));
   tab='slides';renderAdm();startPoll();
 }
 window.openAdm=async function(){
