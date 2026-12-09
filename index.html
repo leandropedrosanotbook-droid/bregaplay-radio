@@ -1,0 +1,673 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head>
+<meta charset="utf-8">
+<title>BregaPlay Rádio Web</title>
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#e8141c">
+<meta name="description" content="BregaPlay Rádio Web — A Rádio do Brega! O brega pernambucano toca aqui.">
+<link rel="icon" type="image/png" href="/icons/icon-192.png">
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="BregaPlay">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{color-scheme:dark;--red:#e8141c;--bg:#050506;--u:calc(min(100vw,480px)/941);box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:#000;color:#fff;font-family:"Montserrat","Poppins",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+button{font-family:inherit}a.ig,a.b{text-decoration:none;color:#fff}
+svg{display:block;flex:none}
+.app{position:relative;width:min(100vw,480px);margin:0 auto;min-height:100vh;background:var(--bg);overflow:hidden;padding-bottom:calc(235*var(--u))}
+.bg{position:absolute;inset:0;z-index:0;background:#050506 url("/img/bg.jpg") center top/100% auto no-repeat}
+header{position:relative;z-index:2;height:calc(300*var(--u))}
+.menu,.ig{position:absolute;top:calc(100*var(--u));background:none;border:0;color:#fff;padding:0;cursor:pointer}
+.menu{left:calc(44*var(--u))}.ig{right:calc(42*var(--u));top:calc(98*var(--u))}
+.menu svg{width:calc(46*var(--u));height:calc(46*var(--u))}.ig svg{width:calc(56*var(--u));height:calc(56*var(--u))}
+.brand{position:absolute;top:calc(70*var(--u));left:0;right:0;text-align:center}
+.crown{position:absolute;left:calc(290*var(--u));top:-calc(26*var(--u));width:calc(72*var(--u));height:calc(52*var(--u));color:#f6c22b;transform:rotate(-8deg)}
+.logo{font-weight:900;font-style:italic;font-size:calc(104*var(--u));letter-spacing:-calc(4*var(--u));line-height:1;filter:drop-shadow(0 3px 6px #000)}
+.logo b{color:var(--red);font-weight:900}
+.sub{display:flex;align-items:center;justify-content:center;gap:calc(18*var(--u));font-weight:800;font-style:italic;font-size:calc(36*var(--u));letter-spacing:calc(2*var(--u));margin-top:calc(2*var(--u))}
+.bars{display:block;width:calc(70*var(--u));height:calc(34*var(--u));background:repeating-linear-gradient(90deg,var(--red) 0 calc(3*var(--u)),transparent calc(3*var(--u)) calc(8*var(--u)));clip-path:polygon(0 60%,10% 30%,20% 70%,30% 10%,40% 80%,50% 0,60% 80%,70% 20%,80% 70%,90% 40%,100% 60%,100% 100%,0 100%)}
+.slogan{font-family:"Brush Script MT","Segoe Script",cursive;font-style:italic;font-weight:700;color:#f6c22b;font-size:calc(60*var(--u));line-height:1;margin-top:calc(8*var(--u));transform:rotate(-5deg);display:inline-block;border-bottom:calc(6*var(--u)) solid var(--red);padding:0 calc(24*var(--u)) calc(8*var(--u));border-radius:0 0 calc(80*var(--u)) calc(80*var(--u));text-shadow:0 2px 6px #000}
+.disc{position:relative;z-index:2;width:calc(375*var(--u));height:calc(375*var(--u));margin:calc(27*var(--u)) auto 0}
+.ring{position:absolute;inset:-calc(62*var(--u));border-radius:50%;background:repeating-conic-gradient(var(--red) 0 2deg,transparent 2deg 4.5deg);-webkit-mask:radial-gradient(circle closest-side,transparent 75%,#000 76%);mask:radial-gradient(circle closest-side,transparent 75%,#000 76%);filter:drop-shadow(0 0 calc(10*var(--u)) var(--red))}
+.playing .ring{animation:pulse 1.2s ease-in-out infinite}
+@keyframes pulse{50%{transform:scale(1.04);opacity:.75}}
+.core{position:relative;width:100%;height:100%;border-radius:50%;background:radial-gradient(circle at 50% 40%,#2a2a2e,#0a0a0b 70%);border:calc(6*var(--u)) solid #ff4a2a;box-shadow:0 0 calc(30*var(--u)) calc(6*var(--u)) rgba(255,60,30,.75),inset 0 0 calc(50*var(--u)) rgba(232,20,28,.4);display:flex;flex-direction:column;align-items:center;justify-content:center;padding-top:calc(6*var(--u))}
+.phones{width:calc(210*var(--u));height:calc(176*var(--u))}
+.core .logo{font-size:calc(62*var(--u));letter-spacing:-calc(2*var(--u));margin-top:-calc(4*var(--u))}
+.core .sub{font-size:calc(24*var(--u));gap:calc(10*var(--u));margin-top:calc(6*var(--u))}
+.core .bars{width:calc(44*var(--u));height:calc(22*var(--u))}
+.now{position:relative;z-index:2;margin:calc(13*var(--u)) calc(58*var(--u)) 0;height:calc(150*var(--u));padding:0 calc(30*var(--u));border-radius:calc(30*var(--u));border:calc(2.5*var(--u)) solid #c1121a;background:linear-gradient(135deg,rgba(40,10,14,.92),rgba(8,8,10,.95));box-shadow:0 0 calc(28*var(--u)) rgba(232,20,28,.35);display:flex;align-items:center;gap:calc(36*var(--u))}
+.now>svg{color:var(--red);width:calc(62*var(--u));height:calc(62*var(--u))}
+.t small{display:block;color:var(--red);font-weight:700;font-size:calc(25*var(--u));line-height:1.2}
+.t strong{display:block;font-size:calc(38*var(--u));font-style:italic;font-weight:800;line-height:1.2}
+.t span{color:#d0d0d0;font-size:calc(27*var(--u));line-height:1.2}
+.live{position:absolute;top:calc(20*var(--u));right:calc(20*var(--u));background:var(--red);border-radius:calc(30*var(--u));height:calc(50*var(--u));padding:0 calc(18*var(--u));font-weight:800;font-size:calc(24*var(--u));display:flex;gap:calc(10*var(--u));align-items:center}
+.live svg{width:calc(36*var(--u));height:calc(36*var(--u))}
+.vol{position:relative;z-index:2;display:flex;align-items:center;gap:calc(30*var(--u));margin:calc(30*var(--u)) calc(62*var(--u)) 0;height:calc(55*var(--u))}
+.vol svg{width:calc(56*var(--u));height:calc(56*var(--u))}
+input[type=range]{-webkit-appearance:none;appearance:none;flex:1;height:calc(18*var(--u));border-radius:calc(12*var(--u));background:linear-gradient(90deg,var(--red) var(--v,45%),#3a2a2d var(--v,45%));outline:0;margin:0}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:calc(42*var(--u));height:calc(42*var(--u));border-radius:50%;background:#fff;box-shadow:0 0 8px #000}
+input[type=range]::-moz-range-thumb{width:calc(42*var(--u));height:calc(42*var(--u));border:0;border-radius:50%;background:#fff}
+.ctrl{position:relative;z-index:2;display:flex;align-items:center;justify-content:center;gap:calc(76*var(--u));margin-top:calc(15*var(--u));height:calc(180*var(--u))}
+.eq{position:absolute;bottom:calc(20*var(--u));width:30%;height:calc(140*var(--u));background:repeating-linear-gradient(90deg,var(--red) 0 calc(14*var(--u)),transparent calc(14*var(--u)) calc(20*var(--u)));opacity:.85;z-index:-1}
+.eq.l{left:0;clip-path:polygon(0 30%,14% 30%,14% 0,28% 0,28% 50%,42% 50%,42% 20%,56% 20%,56% 70%,70% 70%,70% 55%,100% 55%,100% 100%,0 100%)}
+.eq.r{right:0;clip-path:polygon(0 55%,30% 55%,30% 70%,44% 70%,44% 20%,58% 20%,58% 50%,72% 50%,72% 0,86% 0,86% 30%,100% 30%,100% 100%,0 100%)}
+.sk{width:calc(112*var(--u));height:calc(112*var(--u));border-radius:50%;background:radial-gradient(#2c2c2f,#0c0c0d);border:calc(3*var(--u)) solid #3a3a3d;color:#fff;display:grid;place-items:center;cursor:pointer;padding:0}
+.sk svg{width:calc(50*var(--u));height:calc(50*var(--u))}
+.pp{width:calc(180*var(--u));height:calc(180*var(--u));border-radius:50%;border:calc(4*var(--u)) solid var(--red);padding:calc(12*var(--u));background:none;cursor:pointer;box-shadow:0 0 calc(30*var(--u)) rgba(232,20,28,.8)}
+.pp i{display:grid;place-items:center;width:100%;height:100%;border-radius:50%;background:radial-gradient(circle at 50% 30%,#ff3b36,#c40d14)}
+.pp svg{width:calc(84*var(--u));height:calc(84*var(--u))}
+.grid{position:relative;z-index:2;display:grid;grid-template-columns:1fr 1fr;gap:calc(28*var(--u)) calc(34*var(--u));margin:calc(32*var(--u)) calc(38*var(--u)) 0}
+.b{display:flex;align-items:center;gap:calc(20*var(--u));height:calc(115*var(--u));padding:0 calc(24*var(--u));border-radius:calc(30*var(--u));border:calc(2.5*var(--u)) solid #b3121a;background:linear-gradient(135deg,#3b0b10,#120608 70%);color:#fff;font-weight:800;font-size:calc(26*var(--u));line-height:1.1;text-align:left;cursor:pointer}
+.b.s{height:calc(107*var(--u));font-size:calc(24*var(--u))}
+.b span{flex:1}
+.b .ch{color:var(--red);width:calc(40*var(--u));height:calc(40*var(--u))}
+.b .ic{width:calc(70*var(--u));height:calc(70*var(--u))}
+.b.ig2{border-color:#8a8a8a;background:linear-gradient(110deg,#5a1a5e,#2a1a2a 35%,#111 80%)}
+.b.wa{border-color:#2db84b;background:linear-gradient(110deg,#0f4a1c,#102a15 40%,#101010 85%)}
+.b.ig2 .ch,.b.wa .ch{color:#fff;width:calc(30*var(--u));height:calc(30*var(--u))}
+.igi{width:calc(70*var(--u));height:calc(70*var(--u));border-radius:calc(18*var(--u));background:radial-gradient(circle at 30% 105%,#fdc468 0,#df4996 45%,#4f5bd5 95%);display:grid;place-items:center}
+.igi svg{width:calc(44*var(--u));height:calc(44*var(--u))}
+.b.wa .ic{width:calc(76*var(--u));height:calc(76*var(--u))}
+nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:min(100vw,480px);height:calc(217*var(--u));z-index:5;display:flex;justify-content:space-around;padding:calc(20*var(--u)) 0 0;background:linear-gradient(#0b0b0c,#000);border-top:2px solid #2a1a1c;border-radius:calc(50*var(--u)) calc(50*var(--u)) 0 0}
+nav button{background:none;border:0;color:#9a9a9a;font-weight:700;font-size:calc(25*var(--u));display:flex;flex-direction:column;align-items:center;gap:calc(8*var(--u));padding:0;cursor:pointer;position:relative;height:calc(110*var(--u));width:33%}
+nav button svg{width:calc(78*var(--u));height:calc(78*var(--u))}
+nav button.on{color:var(--red)}
+nav button.on::after{content:"";position:absolute;left:calc(8*var(--u));right:calc(8*var(--u));bottom:-calc(16*var(--u));height:calc(7*var(--u));border-radius:calc(4*var(--u));background:var(--red)}
+.strip{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:min(100vw,480px);height:calc(12*var(--u));min-height:4px;z-index:6;background:linear-gradient(90deg,#e9c21d,#2fa84a,#d1241c,#2a4fc4)}
+.view{display:none;position:relative;z-index:2;padding:calc(60*var(--u)) calc(50*var(--u));text-align:center}
+.view h2{color:var(--red);margin:0 0 calc(20*var(--u));font-size:calc(48*var(--u))}
+.view p{color:#ccc;line-height:1.5;font-size:calc(32*var(--u))}
+.toast{position:fixed;left:50%;bottom:calc(250*var(--u));transform:translateX(-50%);background:#1b0709;border:1px solid var(--red);padding:10px 18px;border-radius:20px;font-weight:700;font-size:14px;z-index:9;opacity:0;pointer-events:none;transition:.3s;white-space:nowrap}
+.toast.show{opacity:1}
+.core{border:0!important;padding:0!important;background:#000!important;overflow:hidden}.core img{width:100%;height:100%;display:block;border-radius:50%;object-fit:cover}
+.slider{position:relative;z-index:2;margin:calc(34*var(--u)) calc(38*var(--u)) 0}
+.stitle{font-weight:800;font-size:calc(24*var(--u));color:#ddd;letter-spacing:calc(2*var(--u));margin:0 0 calc(14*var(--u)) calc(6*var(--u));display:flex;align-items:center;gap:calc(12*var(--u))}
+.stitle::before{content:"";width:calc(8*var(--u));height:calc(26*var(--u));background:var(--red);border-radius:calc(4*var(--u))}
+.sbox{position:relative;aspect-ratio:16/7;border-radius:calc(30*var(--u));overflow:hidden;border:calc(2.5*var(--u)) solid #b3121a;background:#0c0507;box-shadow:0 0 calc(28*var(--u)) rgba(232,20,28,.3);touch-action:pan-y}
+.strk{display:flex;height:100%;transition:transform .5s ease}
+.sl{flex:0 0 100%;height:100%;display:block;position:relative;color:inherit;text-decoration:none}
+.sl img{width:100%;height:100%;object-fit:cover;display:block}
+.sl.ph{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:calc(8*var(--u));font-weight:800;font-size:calc(36*var(--u));text-align:center;background:linear-gradient(135deg,#3b0b10,#120608)}
+.sl.ph small{font-size:calc(22*var(--u));color:#f6c22b;font-weight:700}
+.dots{display:flex;justify-content:center;gap:calc(12*var(--u));margin-top:calc(16*var(--u))}
+.dots i{width:calc(14*var(--u));height:calc(14*var(--u));border-radius:50%;background:#4a2a2d;transition:.3s}
+.dots i.on{background:var(--red);width:calc(34*var(--u));border-radius:calc(8*var(--u))}
+
+#adm{display:none;position:fixed;inset:0;z-index:50;background:#08080a;overflow:auto;padding:calc(16px + env(safe-area-inset-top,0px)) 16px 60px;font-size:15px;color:#fff}
+#adm.open{display:block}
+#adm .wrap{max-width:560px;margin:0 auto}
+#adm h2{margin:0;font-size:22px;color:#e8141c}
+#adm .top{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px}
+#adm p.hint{color:#aaa;font-size:13px;line-height:1.4;margin:4px 0 14px}
+#adm .card{border:1px solid #4a1418;background:#120608;border-radius:14px;padding:12px;margin-bottom:12px}
+#adm label{display:block;font-size:12px;color:#bbb;margin:8px 0 4px}
+#adm input[type=text],#adm input[type=url],#adm input[type=number]{width:100%;background:#1c0c0f;color:#fff;border:1px solid #5a1c22;border-radius:10px;padding:10px;font-size:15px}
+#adm .row{display:flex;gap:10px;align-items:flex-start}
+#adm .th{width:96px;height:42px;object-fit:cover;border-radius:8px;border:1px solid #5a1c22;flex:none;background:#000}
+#adm button{background:#2a1013;color:#fff;border:1px solid #6a1c22;border-radius:10px;padding:9px 12px;font-size:14px;font-weight:700;cursor:pointer}
+#adm button.pri{background:#e8141c;border-color:#e8141c}
+#adm button.dng{color:#ff7b7b}
+#adm .acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;align-items:center}
+#adm .acts label{display:flex;gap:6px;align-items:center;margin:0 6px 0 auto;font-size:13px;color:#ddd}
+#adm .save{position:sticky;bottom:0;background:linear-gradient(transparent,#08080a 30%);padding:18px 0 4px;display:flex;gap:10px}
+#adm .save button{flex:1;padding:14px}
+#adm .msg{color:#f6c22b;font-size:13px;min-height:18px;margin-top:6px}
+.menu{z-index:6;padding:12px!important;margin:-12px}.brand{pointer-events:none}
+nav{bottom:calc(calc(30*var(--u)) + env(safe-area-inset-bottom,0px));width:calc(min(100vw,480px) - calc(76*var(--u)));height:calc(150*var(--u));padding:calc(14*var(--u));border:0;border-radius:calc(100*var(--u));justify-content:space-between;align-items:stretch;gap:calc(8*var(--u));background:rgba(16,16,22,.58);-webkit-backdrop-filter:blur(18px) saturate(1.6);backdrop-filter:blur(18px) saturate(1.6);box-shadow:0 calc(14*var(--u)) calc(50*var(--u)) rgba(0,0,0,.75),0 0 calc(46*var(--u)) rgba(232,20,28,.35),inset 0 1px 0 rgba(255,255,255,.2)}
+nav::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:calc(2.5*var(--u));background:linear-gradient(90deg,#e8141c,#ff7a18,#f6c22b,#e8141c,#ff2d6f,#e8141c);background-size:300% 100%;animation:navflow 6s linear infinite;-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none}
+@keyframes navflow{to{background-position:300% 0}}
+nav button{flex:.8;width:auto;height:auto;flex-direction:row;justify-content:center;align-items:center;gap:0;border-radius:calc(90*var(--u));font-size:calc(25*var(--u));font-weight:800;letter-spacing:calc(1*var(--u));color:#b9b9c2;transition:flex .45s cubic-bezier(.3,1.4,.5,1),background .3s,color .3s,box-shadow .3s,transform .15s;overflow:hidden}
+nav button:active{transform:scale(.93)}
+nav button svg{width:calc(58*var(--u));height:calc(58*var(--u));transition:transform .3s}
+nav button span{max-width:0;opacity:0;white-space:nowrap;transition:max-width .45s ease,opacity .3s ease,margin .45s ease;margin-left:0}
+nav button.on{flex:1.7;color:#fff;background:linear-gradient(135deg,#ff4b3e,#d4101a 60%,#a8080f);box-shadow:0 0 calc(34*var(--u)) rgba(255,40,40,.75),inset 0 2px 0 rgba(255,255,255,.35),inset 0 -calc(6*var(--u)) calc(14*var(--u)) rgba(0,0,0,.25)}
+nav button.on span{max-width:calc(260*var(--u));opacity:1;margin-left:calc(14*var(--u))}
+nav button.on svg{animation:navpop .5s cubic-bezier(.3,1.6,.5,1)}
+nav button.on::after{display:none}
+nav button.on::before{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.4),transparent);transform:skewX(-20deg);animation:navshine 3.2s ease-in-out infinite}
+@keyframes navpop{0%{transform:scale(.5) rotate(-18deg)}100%{transform:none}}
+@keyframes navshine{0%,55%{left:-60%}100%{left:140%}}
+.strip{opacity:.9}
+
+#adm .tabs{display:flex;gap:6px;overflow-x:auto;margin:8px 0 6px;padding-bottom:4px}
+#adm .tabs button{white-space:nowrap;flex:none}
+#adm .tabs button.on{background:#e8141c;border-color:#e8141c}
+#adm .spec{display:flex;gap:12px;align-items:center;border:1px dashed #e8141c;border-radius:12px;padding:10px;background:#1c0c0f;margin:8px 0}
+#adm .spec .rb{width:120px;aspect-ratio:16/7;border:2px dashed #f6c22b;border-radius:6px;display:grid;place-items:center;font-size:12px;font-weight:800;color:#f6c22b;flex:none;text-align:center}
+#adm .spec .st{font-size:12.5px;color:#ccc;line-height:1.4}
+#adm .spec .st b{display:block;color:#fff;font-size:14px;margin-bottom:2px}
+#adm .fileinfo{font-size:13px;margin-top:6px;line-height:1.4}
+#adm .fileinfo.ok{color:#5be08a}#adm .fileinfo.warn{color:#f6c22b}
+#adm .card.done{opacity:.55}
+#adm .ititle{font-weight:800;font-size:16px}
+#adm .imeta{color:#aaa;font-size:12.5px;margin-top:3px}
+#adm .imsg{margin-top:8px;color:#ddd;font-size:14px;line-height:1.4;word-break:break-word}
+#adm .abtn{display:inline-block;background:#2a1013;color:#fff;border:1px solid #6a1c22;border-radius:10px;padding:9px 12px;font-size:14px;font-weight:700;text-decoration:none}
+#reqm{position:fixed;inset:0;z-index:45;display:none}
+#reqm.open{display:block}
+#reqm .rbk{position:absolute;inset:0;background:rgba(0,0,0,.72)}
+#reqm .rbox{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(92vw,440px);max-height:90vh;overflow:auto;background:linear-gradient(#170709,#07070a);border:1.5px solid #c1121a;border-radius:20px;padding:18px;box-shadow:0 0 40px rgba(232,20,28,.45);color:#fff}
+#reqm .rtop{display:flex;justify-content:space-between;align-items:center}
+#reqm h3{margin:0;font-size:20px;color:#fff}
+#reqm .rtop button{background:#2a1013;border:1px solid #6a1c22;color:#fff;border-radius:10px;width:36px;height:36px;font-size:16px;cursor:pointer}
+#reqm .rh{color:#bbb;font-size:13.5px;line-height:1.4;margin:8px 0 4px}
+#reqm label{display:block;font-size:12px;color:#bbb;margin:10px 0 4px}
+#reqm input,#reqm textarea{width:100%;background:#1c0c0f;color:#fff;border:1px solid #5a1c22;border-radius:10px;padding:11px;font:inherit;font-size:15px}
+#reqm .rsend{display:block;width:100%;margin-top:14px;background:linear-gradient(135deg,#ff4b3e,#c40d14);color:#fff;border:0;border-radius:12px;padding:14px;font-weight:800;font-size:16px;text-align:center;text-decoration:none;cursor:pointer}
+#reqm .rsend:disabled{opacity:.6}
+#reqm .rwa{display:block;margin-top:12px;text-align:center;color:#8ff0a4;font-size:13px}
+#reqm .rstat{min-height:18px;margin-top:10px;font-size:13px;color:#f6c22b}
+#reqm .rstat.err{color:#ff8a8a}
+#reqm .rok{text-align:center;padding:10px 0}
+#reqm .rok .big{font-size:54px}
+#reqm .rok p{color:#ccc}
+#drawer{position:fixed;inset:0;z-index:40;visibility:hidden;pointer-events:none;transition:visibility 0s .4s}
+#drawer.open{visibility:visible;pointer-events:auto;transition:none}
+#drawer .bk{position:absolute;inset:0;background:radial-gradient(circle at 0 30%,rgba(232,20,28,.25),rgba(0,0,0,.75) 60%);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);opacity:0;transition:opacity .3s}
+#drawer.open .bk{opacity:1}
+#drawer .pn{position:absolute;top:0;bottom:0;left:0;width:min(82vw,340px);display:flex;flex-direction:column;gap:12px;padding:calc(26px + env(safe-area-inset-top,0px)) 16px calc(20px + env(safe-area-inset-bottom,0px));background:radial-gradient(circle at 0 0,rgba(232,20,28,.28),transparent 55%),radial-gradient(circle at 100% 100%,rgba(246,194,43,.1),transparent 45%),linear-gradient(170deg,#1a070b,#07060a 55%,#0a0406);border-radius:0 28px 28px 0;box-shadow:0 0 60px rgba(232,20,28,.5);transform:translateX(-104%);transition:transform .4s cubic-bezier(.2,.9,.25,1);overflow:hidden}
+#drawer .pn::after{content:"";position:absolute;top:0;right:0;bottom:0;width:3px;background:linear-gradient(180deg,#e8141c,#ff7a18,#f6c22b,#e8141c);background-size:100% 300%;animation:drflow 5s linear infinite}
+@keyframes drflow{to{background-position:0 300%}}
+#drawer.open .pn{transform:none}
+#drawer .dh{display:flex;align-items:center;gap:14px}
+#drawer .dlogo{width:68px;height:68px;border-radius:50%;padding:3px;background:conic-gradient(from 0deg,#e8141c,#ff7a18,#f6c22b,#e8141c);animation:drspin 6s linear infinite;box-shadow:0 0 22px rgba(232,20,28,.7);flex:none}
+@keyframes drspin{to{transform:rotate(360deg)}}
+#drawer .dlogo img{width:100%;height:100%;border-radius:50%;display:block;object-fit:cover;animation:drspin2 6s linear infinite;background:#000}
+@keyframes drspin2{to{transform:rotate(-360deg)}}
+#drawer .dt b{display:block;font-size:26px;font-style:italic;font-weight:900;color:#fff;letter-spacing:-1px;line-height:1}
+#drawer .dt b i{color:#e8141c}
+#drawer .dt span{display:block;margin-top:5px;font-size:11px;font-weight:800;letter-spacing:4px;color:#f6c22b}
+#drawer .dline{height:1px;margin:4px 0 6px;background:linear-gradient(90deg,#e8141c,rgba(232,20,28,0))}
+#drawer .it{position:relative;display:flex;align-items:center;gap:14px;width:100%;text-align:left;color:#fff;text-decoration:none;cursor:pointer;font-family:inherit;padding:11px 14px 11px 11px;border-radius:18px;border:1px solid rgba(255,255,255,.09);background:linear-gradient(135deg,rgba(255,255,255,.07),rgba(255,255,255,.015));overflow:hidden;opacity:0;transform:translateX(-30px);transition:transform .15s,border-color .25s,background .25s}
+#drawer.open .it{animation:dritem .5s cubic-bezier(.2,.9,.25,1) forwards;animation-delay:calc(.12s + var(--i)*.07s)}
+@keyframes dritem{to{opacity:1;transform:none}}
+#drawer .it:active{transform:scale(.97)!important;border-color:#e8141c;background:linear-gradient(135deg,rgba(232,20,28,.3),rgba(232,20,28,.05))}
+#drawer .it::before{content:"";position:absolute;top:0;left:-70%;width:45%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.18),transparent);transform:skewX(-20deg);animation:drshine 4.5s ease-in-out infinite;animation-delay:calc(var(--i)*.6s)}
+@keyframes drshine{0%,60%{left:-70%}100%{left:150%}}
+#drawer .ico{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;flex:none;background:linear-gradient(135deg,#ff4b3e,#b50b13);box-shadow:0 4px 16px rgba(232,20,28,.55),inset 0 1px 0 rgba(255,255,255,.35)}
+#drawer .ico svg{width:24px;height:24px}
+#drawer .ico.igc{background:radial-gradient(circle at 30% 105%,#fdc468 0,#df4996 45%,#4f5bd5 95%);box-shadow:0 4px 16px rgba(223,73,150,.5),inset 0 1px 0 rgba(255,255,255,.35)}
+#drawer .ico.gold{background:linear-gradient(135deg,#f6c22b,#b9810a);box-shadow:0 4px 16px rgba(246,194,43,.4),inset 0 1px 0 rgba(255,255,255,.4)}
+#drawer .lb{flex:1;font-size:17px;font-weight:800;line-height:1.15}
+#drawer .lb small{display:block;margin-top:2px;font-size:11.5px;font-weight:600;color:#a9a0a3}
+#drawer .cv{width:18px;height:18px;color:#e8141c;flex:none}
+#drawer .dfoot{margin-top:auto;display:flex;flex-direction:column;gap:12px}
+#drawer .it.adm{border-color:rgba(246,194,43,.45);background:linear-gradient(135deg,rgba(246,194,43,.14),rgba(246,194,43,.02))}
+#drawer .it.adm .cv{color:#f6c22b}
+#drawer .dsl{text-align:center;font-family:"Brush Script MT","Segoe Script",cursive;font-style:italic;font-weight:700;font-size:22px;color:#f6c22b;opacity:.9}
+
+#drawer .ico.grn{background:linear-gradient(135deg,#2fd36b,#0e8a3e);box-shadow:0 4px 16px rgba(47,211,107,.45),inset 0 1px 0 rgba(255,255,255,.35)}
+#drawer .it.inst{border-color:rgba(47,211,107,.4);background:linear-gradient(135deg,rgba(47,211,107,.14),rgba(47,211,107,.02))}
+#drawer .it.inst .cv{color:#2fd36b}
+#instm{position:fixed;inset:0;z-index:60;display:none}
+#instm.open{display:block}
+#instm .rbk{position:absolute;inset:0;background:rgba(0,0,0,.75)}
+#instm .rbox{position:absolute;left:50%;bottom:0;transform:translateX(-50%);width:min(100vw,480px);max-height:88vh;overflow:auto;background:linear-gradient(#170709,#07070a);border:1.5px solid #c1121a;border-bottom:0;border-radius:24px 24px 0 0;padding:20px 18px calc(22px + env(safe-area-inset-bottom,0px));box-shadow:0 0 40px rgba(232,20,28,.45);color:#fff;animation:instup .35s cubic-bezier(.2,.9,.25,1)}
+@keyframes instup{from{transform:translate(-50%,40%);opacity:0}}
+#instm h3{margin:0 0 4px;font-size:20px}
+#instm p{color:#bbb;font-size:13.5px;line-height:1.45;margin:6px 0}
+#instm .stp{display:flex;gap:12px;align-items:flex-start;margin:12px 0;font-size:14px;line-height:1.4;color:#ddd}
+#instm .stp b.n{flex:none;width:26px;height:26px;border-radius:50%;background:#e8141c;display:grid;place-items:center;font-size:13px}
+#instm .pl{font-weight:800;color:#f6c22b;margin:16px 0 0;font-size:13px;letter-spacing:1px}
+#instm button.bt{display:block;width:100%;margin-top:14px;padding:14px;border:0;border-radius:12px;background:linear-gradient(135deg,#ff4b3e,#c40d14);color:#fff;font:800 16px inherit;font-family:inherit;cursor:pointer}
+#instm button.bt.sc{background:#2a1013;border:1px solid #6a1c22}
+</style>
+</head>
+<body>
+<div class="app" id="app">
+<div class="bg"></div>
+<div id="v-radio">
+<header>
+ <button class="menu" id="menubtn" aria-label="Menu" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18"></path></svg></button>
+ <div class="brand">
+  <svg class="crown" viewBox="0 0 44 30" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"><path d="M4 26l-1-18 11 9 8-14 8 14 11-9-1 18z"></path></svg>
+  <div class="logo">Brega<b>Play</b></div>
+  <div class="sub"><i class="bars"></i>RÁDIO WEB<i class="bars"></i></div>
+  <div class="slogan">A Rádio do Brega!</div>
+ </div>
+</header>
+<div class="disc"><div class="ring"></div>
+ <div class="core"><img src="/img/logo.jpg" alt="BregaPlay Rádio Web"></div>
+</div>
+<div class="now">
+ <svg viewBox="0 0 24 24" fill="currentColor"><path d="M9 18V6l11-2v12.2A3 3 0 1 1 18 13V7.6L11 8.9V18a3 3 0 1 1-2-2.8z"></path></svg>
+ <div class="t"><small>Agora Tocando:</small><strong id="song">Foi Você</strong><span id="artist">Banda Magníficos</span></div>
+ <div class="live"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="2" fill="#fff"></circle><path d="M8 8a5.7 5.7 0 0 0 0 8M16 8a5.7 5.7 0 0 1 0 8M5 5a10 10 0 0 0 0 14M19 5a10 10 0 0 1 0 14"></path></svg>AO VIVO</div>
+</div>
+<div class="vol">
+ <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M4 9h4l5-4v14l-5-4H4z"></path><path d="M16 9.5a3.5 3.5 0 0 1 0 5"></path></svg>
+ <input type="range" id="vol" min="0" max="100" value="45" aria-label="Volume">
+ <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M4 9h4l5-4v14l-5-4H4z" fill="#fff"></path><path d="M16 9a4.5 4.5 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"></path></svg>
+</div>
+<div class="ctrl">
+ <div class="eq l"></div><div class="eq r"></div>
+ <button class="sk" aria-label="Anterior" onclick="skip(-1)"><svg viewBox="0 0 24 24" fill="#fff"><path d="M6 5h2.5v14H6zM20 5v14L9.5 12z"></path></svg></button>
+ <button class="pp" id="pp" aria-label="Pausar"><i><svg id="ppi" viewBox="0 0 24 24" fill="#fff"><path d="M7 4h4v16H7zM13 4h4v16h-4z"></path></svg></i></button>
+ <button class="sk" aria-label="Próxima" onclick="skip(1)"><svg viewBox="0 0 24 24" fill="#fff"><path d="M15.5 5H18v14h-2.5zM4 5l10.5 7L4 19z"></path></svg></button>
+</div>
+<div class="grid">
+ <button class="b" onclick="openReq('pedido')"><svg class="ic" viewBox="0 0 24 24" fill="#e8141c"><path d="M9 18V6l11-2v12.2A3 3 0 1 1 18 13V7.6L11 8.9V18a3 3 0 1 1-2-2.8z"></path></svg><span>PEDIR MÚSICA</span><svg class="ch" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 6l6 6-6 6M12 6l6 6-6 6"></path></svg></button>
+ <button class="b" onclick="openReq('envio')"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 18a4.5 4.5 0 0 1-.6-9A6 6 0 0 1 18 9.5 4 4 0 0 1 17.5 18"></path><path d="M12 21v-8M9 15.5l3-3 3 3"></path></svg><span>ENVIE SUA MÚSICA</span><svg class="ch" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 6l6 6-6 6M12 6l6 6-6 6"></path></svg></button>
+ <a class="b s ig2" href="https://www.instagram.com/bregaplay/" target="_blank" rel="noopener"><i class="igi"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="17.3" cy="6.7" r="1" fill="#fff"></circle></svg></i><span>NOS SIGA NO INSTAGRAM</span><svg class="ch" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"></path></svg></a>
+ <a class="b s wa" id="wabtn" href="#"><svg class="ic" viewBox="0 0 24 24"><path fill="#25d366" d="M12 2a10 10 0 0 0-8.6 15L2 22l5.1-1.3A10 10 0 1 0 12 2z"></path><path fill="#fff" d="M8.3 7.3c.2-.4.4-.4.6-.4h.5c.2 0 .4 0 .5.4l.7 1.7c0 .2 0 .4-.1.5l-.4.5c-.1.1-.2.3-.1.5a6 6 0 0 0 2.9 2.5c.2.1.4.1.5-.1l.6-.8c.1-.2.3-.2.5-.1l1.6.8c.2.1.3.2.3.4 0 .5-.2 1.2-.9 1.5-.6.3-1.5.4-3.1-.3a8.700 8.700 0 0 1-4-3.600c-.8-1.200-1-2.200-.4-3.100z"></path></svg><span>FALE CONOSCO NO WHATSAPP</span><svg class="ch" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"></path></svg></a>
+</div>
+<section class="slider" id="slider" aria-label="Parceiros e publicidade"></section>
+</div>
+<div class="view" id="v-participar"><h2>PARTICIPAR</h2><p>Peça sua música, envie seu brega e fale com a gente. A rádio é feita com você!</p></div>
+<div class="view" id="v-contato"><h2>CONTATO</h2><p>Fale com a BregaPlay pelo WhatsApp ou pelo Instagram.</p></div>
+<nav>
+ <button class="on" data-t="radio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="1.6" fill="currentColor"></circle><path d="M8.5 4.500a5 5 0 0 0 0 7M15.500 4.500a5 5 0 0 1 0 7M5.800 2a8.700 8.700 0 0 0 0 12M18.200 2a8.700 8.700 0 0 1 0 12M12 10l-5 12M12 10l5 12M8.500 17h7"></path></svg><span>RÁDIO</span></button>
+ <button data-t="participar" class=""><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="8" r="3.500"></circle><circle cx="5.500" cy="9.500" r="2.500"></circle><circle cx="18.500" cy="9.500" r="2.500"></circle><path d="M12 13c-3.500 0-6.500 2-6.500 5v2h13v-2c0-3-3-5-6.500-5zM5 13.500C2.800 13.700 1 15 1 17v2.500h3.500V18c0-1.800.4-3.200 1.500-4.200zM19 13.500c2.200.2 4 1.500 4 3.500v2.500h-3.500V18c0-1.800-.4-3.200-1.500-4.200z"></path></svg><span>PARTICIPAR</span></button>
+ <button data-t="contato" class=""><svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 4h18v13H8l-5 4zM7 8h10v1.800H7zm0 3.500h7v1.800H7z" fill-rule="evenodd"></path></svg><span>CONTATO</span></button>
+</nav>
+<div class="strip"></div>
+<div id="drawer" aria-hidden="true"><div class="bk" id="drbk"></div><div class="pn">
+<div class="dh"><div class="dlogo"><img id="drlogo" alt="BregaPlay"></div><div class="dt"><b>Brega<i>Play</i></b><span>RÁDIO WEB</span></div></div>
+<div class="dline"></div>
+<button class="it" type="button" data-go="radio" style="--i:1"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="1.8" fill="#fff"/><path d="M8 5.500a5.500 5.500 0 0 0 0 7M16 5.500a5.500 5.500 0 0 1 0 7M12 11l-4 10M12 11l4 10M9.500 17h5"/></svg></span><span class="lb">Rádio<small>Ouça ao vivo</small></span><svg class="cv" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>
+<button class="it" type="button" data-go="participar" style="--i:2"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4"/></svg></span><span class="lb">Participar<small>Peça e envie músicas</small></span><svg class="cv" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>
+<button class="it" type="button" data-go="contato" style="--i:3"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.800 7L4 20l1.200-4.500A8 8 0 1 1 21 12z"/></svg></span><span class="lb">Contato<small>Fale com a gente</small></span><svg class="cv" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>
+<a class="it" href="https://www.instagram.com/bregaplay/" target="_blank" rel="noopener" style="--i:4"><span class="ico igc"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.300" cy="6.700" r="1" fill="#fff"/></svg></span><span class="lb">Instagram<small>Siga a BregaPlay</small></span><svg class="cv" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></a>
+<div class="dfoot"><button class="it inst" type="button" id="drinst" style="--i:5"><span class="ico grn"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M5 20h14"/></svg></span><span class="lb">Instalar aplicativo<small>Adicione à tela inicial</small></span><svg class="cv" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>
+<button class="it adm" type="button" id="dradm" style="--i:6"><span class="ico gold"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span><span class="lb">Painel ADM<small>Área do administrador</small></span><svg class="cv" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button><div class="dsl">A Rádio do Brega!</div></div>
+</div></div>
+<div id="instm" role="dialog" aria-label="Instalar aplicativo"></div>
+<div id="reqm" role="dialog" aria-label="Pedidos" class=""></div>
+<div id="adm" role="dialog" aria-label="Painel ADM" class=""></div>
+<div class="toast" id="toast"></div>
+</div>
+<script type="application/json" id="pdata">{"interval":5,"items":[],"whatsapp":"","stream":""}</script>
+<script>
+var STREAM = ""; // coloque aqui a URL do streaming da rádio (ex.: https://servidor/stream)
+var songs = [["Foi Você","Banda Magníficos"],["Amor de Verdade","Banda Magníficos"],["Saudade Danada","Brega Play Hits"],["Coração Partido","Brega Play Hits"]];
+var idx = 0, playing = true, audio = null;
+var app = document.getElementById("app"), ppi = document.getElementById("ppi");
+var P = "M7 4h4v16H7zM13 4h4v16h-4z", PL = "M7 4l13 8-13 8z";
+function toast(m){var t=document.getElementById("toast");t.textContent=m;t.classList.add("show");clearTimeout(t._h);t._h=setTimeout(function(){t.classList.remove("show")},1800)}
+function render(){
+  document.getElementById("song").textContent = songs[idx][0];
+  document.getElementById("artist").textContent = songs[idx][1];
+  ppi.firstElementChild.setAttribute("d", playing ? P : PL);
+  app.classList.toggle("playing", playing);
+}
+function skip(d){idx=(idx+d+songs.length)%songs.length;render()}
+document.getElementById("pp").onclick=function(){
+  if(STREAM&&!audio){
+    try{audio=new Audio(STREAM);audio.volume=vol.value/100;var pr=audio.play();if(pr&&pr.catch)pr.catch(function(){})}catch(e){}
+    playing=true;render();return;
+  }
+  playing=!playing;
+  if(audio){try{playing?audio.play():audio.pause()}catch(e){}}
+  render();
+};
+var vol=document.getElementById("vol");
+function setVol(){vol.style.setProperty("--v",vol.value+"%");if(audio)audio.volume=vol.value/100}
+vol.oninput=setVol;setVol();
+document.querySelectorAll("nav button").forEach(function(b){b.onclick=function(){
+  document.querySelectorAll("nav button").forEach(function(x){x.classList.toggle("on",x===b)});
+  var t=b.dataset.t;
+  document.getElementById("v-radio").style.display = t==="radio"?"block":"none";
+  ["participar","contato"].forEach(function(n){document.getElementById("v-"+n).style.display=t===n?"block":"none"});
+}});
+render();
+</script>
+<script>
+(function(){
+var DATA={interval:5,items:[],whatsapp:'',stream:''};
+try{DATA=Object.assign(DATA,JSON.parse(document.getElementById('pdata').textContent)||{})}catch(e){}
+var draft=null,cur=0,timer=null,tab='slides',inbox=[],inboxState='idle',poll=null,form=null;
+var TOKEN='';try{TOKEN=sessionStorage.getItem('bp_tok')||''}catch(e){}
+function el(t,props,kids){var e=document.createElement(t);if(props)for(var k in props){if(k==='text')e.textContent=props[k];else if(k==='class')e.className=props[k];else if(k.slice(0,2)==='on')e[k]=props[k];else e.setAttribute(k,props[k])}(kids||[]).forEach(function(c){e.appendChild(c)});return e}
+function safeUrl(u){return typeof u==='string'&&/^https:\/\//i.test(u)}
+function safeImg(u){return typeof u==='string'&&(/^https:\/\//i.test(u)||/^\/api\/img\?id=[\w-]+$/.test(u)||/^data:image\/(jpeg|png|webp);base64,/.test(u))}
+function uid(){return 's'+Date.now().toString(36)+Math.random().toString(36).slice(2,6)}
+function digits(s){return String(s||'').replace(/\D/g,'').slice(0,15)}
+function waLink(num,txt){var n=digits(num);return n?'https://wa.me/'+n+(txt?'?text='+encodeURIComponent(txt):''):''}
+async function api(path,opt){
+  opt=opt||{};opt.headers=Object.assign({'Content-Type':'application/json'},opt.headers||{});
+  if(TOKEN)opt.headers.Authorization='Bearer '+TOKEN;
+  try{var r=await fetch(path,opt);var j=null;try{j=await r.json()}catch(e){}
+    if(r.status===401&&TOKEN){TOKEN='';try{sessionStorage.removeItem('bp_tok')}catch(e){}}
+    return{ok:r.ok,status:r.status,data:j}}
+  catch(e){return{ok:false,status:0,data:null}}
+}
+function applyStream(){if(DATA.stream&&/^https:\/\//.test(DATA.stream))window.STREAM=DATA.stream}
+
+/* ---------- slide da tela inicial ---------- */
+function renderSlider(){
+  var box=document.getElementById('slider');box.textContent='';
+  clearInterval(timer);
+  var items=(DATA.items||[]).filter(function(x){return x.on!==false&&safeImg(x.img)});
+  box.appendChild(el('div',{class:'stitle',text:'PARCEIROS E PUBLICIDADE'}));
+  var sb=el('div',{class:'sbox'}),trk=el('div',{class:'strk'});sb.appendChild(trk);box.appendChild(sb);
+  if(!items.length){
+    trk.appendChild(el('div',{class:'sl ph'},[el('span',{text:'Seu anúncio aqui!'}),el('small',{text:'Fale conosco e divulgue sua marca na BregaPlay'})]));
+    return;
+  }
+  items.forEach(function(it){
+    var img=el('img',{src:it.img,alt:it.title||'Parceiro',draggable:'false'});
+    var s=safeUrl(it.link)?el('a',{class:'sl',href:it.link,target:'_blank',rel:'noopener'},[img]):el('div',{class:'sl'},[img]);
+    trk.appendChild(s);
+  });
+  if(items.length<2)return;
+  var dots=el('div',{class:'dots'});box.appendChild(dots);
+  items.forEach(function(){dots.appendChild(el('i',{}))});
+  cur=0;
+  function go(i){cur=(i+items.length)%items.length;trk.style.transform='translateX(-'+cur*100+'%)';
+    Array.prototype.forEach.call(dots.children,function(d,j){d.className=j===cur?'on':''})}
+  function arm(){clearInterval(timer);timer=setInterval(function(){go(cur+1)},Math.max(2,+DATA.interval||5)*1000)}
+  go(0);arm();
+  var x0=null;
+  sb.addEventListener('touchstart',function(e){x0=e.touches[0].clientX},{passive:true});
+  sb.addEventListener('touchend',function(e){if(x0===null)return;var dx=e.changedTouches[0].clientX-x0;x0=null;if(Math.abs(dx)>40){go(cur+(dx<0?1:-1));arm()}});
+}
+
+/* ---------- botão WhatsApp ---------- */
+var wab=document.getElementById('wabtn');
+function renderWa(){
+  if(!wab)return;
+  var l=waLink(DATA.whatsapp,'Olá, BregaPlay!');
+  if(l){wab.href=l;wab.target='_blank';wab.rel='noopener'}else{wab.setAttribute('href','#');wab.removeAttribute('target')}
+}
+if(wab)wab.addEventListener('click',function(e){if(!waLink(DATA.whatsapp)){e.preventDefault();toast('WhatsApp ainda não configurado')}});
+
+async function loadPublic(){
+  var r=await api('/api/config');
+  if(r.ok&&r.data){DATA=Object.assign(DATA,r.data);}
+  renderSlider();renderWa();applyStream();
+}
+
+/* ---------- imagens ---------- */
+function resize(file,W,q){return new Promise(function(res,rej){
+  var fr=new FileReader();fr.onerror=rej;
+  fr.onload=function(){var im=new Image();im.onerror=rej;im.onload=function(){
+    var sc=Math.min(1,W/im.width),c=document.createElement('canvas');
+    c.width=Math.round(im.width*sc);c.height=Math.round(im.height*sc);
+    var g=c.getContext('2d');g.fillStyle='#000';g.fillRect(0,0,c.width,c.height);g.drawImage(im,0,0,c.width,c.height);
+    res(c.toDataURL('image/jpeg',q))};im.src=fr.result};
+  fr.readAsDataURL(file)})}
+
+/* ---------- painel ADM ---------- */
+function msgSet(t){var m=document.getElementById('admmsg');if(m)m.textContent=t}
+async function addPending(){
+  var f=form&&form.nf.files&&form.nf.files[0];var lk=form?form.nl.value.trim():'';
+  if(!f){msgSet('Escolha uma imagem.');return false}
+  if(lk&&!safeUrl(lk)){msgSet('O link precisa começar com https://');return false}
+  msgSet('Processando imagem…');
+  try{
+    var uri=await resize(f,1200,.82);
+    if(uri.length>900000)uri=await resize(f,1000,.7);
+    if(uri.length>900000){msgSet('Imagem muito pesada. Use uma menor.');return false}
+    draft.items.push({id:uid(),title:form.nt.value.trim(),img:uri,link:lk,on:true});
+    renderAdm('Slide adicionado ✔ Agora toque em “Salvar e publicar”.');
+    return true;
+  }catch(e){msgSet('Não foi possível usar essa imagem. Use JPG ou PNG.');return false}
+}
+function pendingCount(kind){return inbox.filter(function(x){return x.type===kind&&!x.done}).length}
+function renderLogin(msg){
+  var a=document.getElementById('adm');a.textContent='';
+  var w=el('div',{class:'wrap'});a.appendChild(w);
+  w.appendChild(el('div',{class:'top'},[el('h2',{text:'Painel ADM'}),el('button',{text:'Fechar',onclick:closeAdm})]));
+  var c=el('div',{class:'card',style:'margin-top:16px'});
+  c.appendChild(el('label',{text:'Senha do administrador'}));
+  var pw=el('input',{type:'password',autocomplete:'current-password',placeholder:'Digite a senha'});
+  c.appendChild(pw);
+  var bt=el('button',{class:'pri',text:'Entrar',style:'margin-top:12px;width:100%;padding:13px'});
+  c.appendChild(bt);
+  var m=el('div',{class:'msg',text:msg||'',style:'margin-top:10px'});c.appendChild(m);
+  w.appendChild(c);
+  async function go(){
+    if(!pw.value)return;bt.disabled=true;m.textContent='Entrando…';
+    var r=await api('/api/login',{method:'POST',body:JSON.stringify({password:pw.value})});
+    if(r.ok&&r.data&&r.data.token){TOKEN=r.data.token;try{sessionStorage.setItem('bp_tok',TOKEN)}catch(e){}await enterAdm()}
+    else{bt.disabled=false;m.textContent=(r.data&&r.data.error)||'Não foi possível entrar. Tente novamente.'}
+  }
+  bt.onclick=go;pw.onkeydown=function(e){if(e.key==='Enter')go()};
+  setTimeout(function(){pw.focus()},50);
+}
+function renderAdm(msg){
+  var a=document.getElementById('adm'),sc=a.scrollTop;a.textContent='';
+  var w=el('div',{class:'wrap'});a.appendChild(w);
+  w.appendChild(el('div',{class:'top'},[el('h2',{text:'Painel ADM'}),el('div',{},[el('button',{text:'Sair',style:'margin-right:8px',onclick:logout}),el('button',{text:'Fechar',onclick:closeAdm})])]));
+  var tabs=el('div',{class:'tabs'});
+  [['slides','🖼 Slides'],['pedido','🎵 Pedidos'+(pendingCount('pedido')?' ('+pendingCount('pedido')+')':'')],['envio','📤 Enviadas'+(pendingCount('envio')?' ('+pendingCount('envio')+')':'')],['config','⚙️ Config']].forEach(function(t){
+    tabs.appendChild(el('button',{class:tab===t[0]?'on':'',text:t[1],onclick:function(){tab=t[0];renderAdm()}}));
+  });
+  w.appendChild(tabs);
+  if(tab==='slides')renderSlidesTab(w);
+  else if(tab==='config')renderConfigTab(w);
+  else renderInboxTab(w,tab);
+  if(tab==='slides'||tab==='config'){
+    w.appendChild(el('div',{class:'save',style:'flex-wrap:wrap'},[el('div',{class:'msg',id:'admmsg',text:msg||'',style:'flex:0 0 100%;margin:0'}),el('button',{text:'Cancelar',onclick:closeAdm}),el('button',{class:'pri',id:'savebtn',text:'Salvar e publicar',onclick:saveAll})]));
+  }
+  a.scrollTop=sc;
+}
+function renderConfigTab(w){
+  w.appendChild(el('p',{class:'hint',text:'Dados gerais da rádio. Depois de alterar, toque em “Salvar e publicar”.'}));
+  var c=el('div',{class:'card'});
+  c.appendChild(el('label',{text:'WhatsApp da rádio (com código do país e DDD, só números)'}));
+  var wi=el('input',{type:'text',inputmode:'numeric',placeholder:'Ex.: 5581999999999',value:draft.whatsapp||''});wi.onchange=function(){draft.whatsapp=digits(wi.value);wi.value=draft.whatsapp};
+  c.appendChild(wi);
+  c.appendChild(el('p',{class:'hint',text:'Usado no botão “Fale conosco no WhatsApp” e como plano B quando o envio de pedidos falhar.',style:'margin:8px 0 0'}));
+  w.appendChild(c);
+  var cs=el('div',{class:'card'});
+  cs.appendChild(el('label',{text:'Link do streaming da rádio (https://…)'}));
+  var si=el('input',{type:'url',placeholder:'https://seu-servidor/stream',value:draft.stream||''});si.onchange=function(){var v=si.value.trim();if(v&&!safeUrl(v)){si.value='';draft.stream='';msgSet('O link precisa começar com https://')}else draft.stream=v};
+  cs.appendChild(si);
+  cs.appendChild(el('p',{class:'hint',text:'Endereço do áudio ao vivo (MP3/AAC). O botão de play do app passa a tocar essa rádio.',style:'margin:8px 0 0'}));
+  w.appendChild(cs);
+  var c2=el('div',{class:'card'});
+  c2.appendChild(el('label',{text:'Tempo de cada slide (segundos)'}));
+  var inp=el('input',{type:'number',min:'2',max:'30',value:String(draft.interval||5)});inp.onchange=function(){draft.interval=Math.min(30,Math.max(2,+inp.value||5))};
+  c2.appendChild(inp);w.appendChild(c2);
+}
+function renderSlidesTab(w){
+  w.appendChild(el('p',{class:'hint',text:'Gerencie o slide de parceiros e publicidade da tela inicial. As mudanças só aparecem para os ouvintes depois de “Salvar e publicar”.'}));
+  w.appendChild(el('h2',{text:'Slides ('+draft.items.length+')',style:'font-size:17px;color:#fff;margin:14px 0 8px'}));
+  if(!draft.items.length)w.appendChild(el('p',{class:'hint',text:'Nenhum slide ainda. Adicione o primeiro abaixo.'}));
+  draft.items.forEach(function(it,i){
+    var card=el('div',{class:'card'});
+    var row=el('div',{class:'row'});
+    if(safeImg(it.img))row.appendChild(el('img',{class:'th',src:it.img,alt:''}));
+    var col=el('div',{style:'flex:1;min-width:0'});
+    var t=el('input',{type:'text',placeholder:'Nome do parceiro',value:it.title||''});t.onchange=function(){it.title=t.value.trim()};
+    var l=el('input',{type:'url',placeholder:'Link (https://…) — opcional',value:it.link||'',style:'margin-top:6px'});l.onchange=function(){var v=l.value.trim();if(v&&!safeUrl(v)){l.value='';it.link='';msgSet('O link precisa começar com https://')}else it.link=v};
+    col.appendChild(t);col.appendChild(l);row.appendChild(col);card.appendChild(row);
+    var acts=el('div',{class:'acts'});
+    acts.appendChild(el('button',{text:'▲',title:'Subir',onclick:function(){if(i>0){var x=draft.items.splice(i,1)[0];draft.items.splice(i-1,0,x);renderAdm()}}}));
+    acts.appendChild(el('button',{text:'▼',title:'Descer',onclick:function(){if(i<draft.items.length-1){var x=draft.items.splice(i,1)[0];draft.items.splice(i+1,0,x);renderAdm()}}}));
+    acts.appendChild(el('button',{class:'dng',text:'Excluir',onclick:function(){if(card.getAttribute('data-c')==='1'){draft.items.splice(i,1);renderAdm()}else{card.setAttribute('data-c','1');this.textContent='Confirmar exclusão'}}}));
+    var lab=el('label'),cb=el('input',{type:'checkbox'});cb.checked=it.on!==false;cb.onchange=function(){it.on=cb.checked};
+    lab.appendChild(cb);lab.appendChild(document.createTextNode('Ativo'));acts.appendChild(lab);
+    card.appendChild(acts);w.appendChild(card);
+  });
+  var add=el('div',{class:'card'});
+  add.appendChild(el('h2',{text:'Novo slide',style:'font-size:16px;color:#fff'}));
+  add.appendChild(el('div',{class:'spec'},[
+    el('div',{class:'rb',text:'1200 × 525'}),
+    el('div',{class:'st'},[
+      el('b',{text:'Tamanho ideal: 1200 × 525 px'}),
+      el('span',{text:'Proporção 16:7 (banner horizontal). Formato JPG ou PNG, até 2 MB. Deixe logo e textos no centro: as bordas podem ser cortadas.'})
+    ])
+  ]));
+  add.appendChild(el('label',{text:'Nome do parceiro'}));
+  var nt=el('input',{type:'text',placeholder:'Ex.: Padaria do João'});add.appendChild(nt);
+  add.appendChild(el('label',{text:'Link ao tocar (opcional, https://)'}));
+  var nl=el('input',{type:'url',placeholder:'https://wa.me/55… ou https://instagram.com/…'});add.appendChild(nl);
+  add.appendChild(el('label',{text:'Imagem do banner'}));
+  var nf=el('input',{type:'file',accept:'image/*'});add.appendChild(nf);
+  var info=el('div',{class:'fileinfo'});add.appendChild(info);
+  nf.onchange=function(){
+    info.textContent='';info.className='fileinfo';
+    var f=nf.files&&nf.files[0];if(!f)return;
+    var u=URL.createObjectURL(f),im=new Image();
+    im.onload=function(){
+      var r=im.width/im.height,ideal=16/7,ok=Math.abs(r-ideal)<0.1&&im.width>=900;
+      info.textContent=ok?('✔ Tamanho bom ('+im.width+' × '+im.height+' px).'):('⚠ Sua imagem tem '+im.width+' × '+im.height+' px. Ela será cortada para caber no banner. O ideal é 1200 × 525 px.');
+      info.className='fileinfo '+(ok?'ok':'warn');URL.revokeObjectURL(u)};
+    im.onerror=function(){URL.revokeObjectURL(u)};
+    im.src=u;
+  };
+  var ab=el('button',{class:'pri',text:'Adicionar slide',style:'margin-top:12px',onclick:async function(){ab.disabled=true;var ok=await addPending();if(!ok)ab.disabled=false}});
+  form={nt:nt,nl:nl,nf:nf};
+  add.appendChild(ab);w.appendChild(add);
+}
+
+/* ---------- caixa de entrada ---------- */
+async function loadInbox(){
+  var r=await api('/api/inbox');
+  if(r.status===401){stopPoll();renderLogin('Sessão expirada. Entre novamente.');return}
+  if(!r.ok){inboxState='error'}else{inboxState='ready';inbox=(r.data&&r.data.items)||[]}
+  if(document.getElementById('adm').classList.contains('open')&&TOKEN&&draft&&(tab==='pedido'||tab==='envio'||inboxState==='ready'))renderAdm();
+}
+function startPoll(){stopPoll();inboxState='loading';loadInbox();poll=setInterval(function(){if(tab==='pedido'||tab==='envio')loadInbox()},10000)}
+function stopPoll(){if(poll){clearInterval(poll);poll=null}}
+async function inboxOp(x,op,data){
+  var r=op==='delete'?await api('/api/inbox?id='+encodeURIComponent(x.id),{method:'DELETE'}):await api('/api/inbox',{method:'PATCH',body:JSON.stringify({id:x.id,done:data.done})});
+  if(!r.ok)toast('Não foi possível atualizar.');
+  loadInbox();
+}
+function renderInboxTab(w,kind){
+  var title=kind==='pedido'?'Pedidos musicais dos ouvintes':'Músicas enviadas pelos ouvintes';
+  w.appendChild(el('h2',{text:title,style:'font-size:17px;color:#fff;margin:14px 0 4px'}));
+  if(inboxState==='error'){w.appendChild(el('p',{class:'hint',text:'Não foi possível carregar. Verifique se o banco de dados está conectado na Vercel.'}));return}
+  if(inboxState!=='ready'){w.appendChild(el('p',{class:'hint',text:'Carregando…'}));return}
+  var list=inbox.filter(function(x){return x.type===kind});
+  w.appendChild(el('p',{class:'hint',text:list.length?(list.length+' no total • '+pendingCount(kind)+' pendente(s). Atualiza sozinho.'):'Nada por aqui ainda. Os envios dos ouvintes aparecem nesta lista.'}));
+  list.forEach(function(x){
+    var card=el('div',{class:'card'+(x.done?' done':'')});
+    card.appendChild(el('div',{class:'ititle',text:'🎵 '+(x.song||'(sem título)')+(x.artist?' — '+x.artist:'')}));
+    var meta=[];if(x.name)meta.push('Ouvinte: '+x.name);if(x.at)meta.push(new Date(x.at).toLocaleString('pt-BR'));
+    card.appendChild(el('div',{class:'imeta',text:meta.join(' • ')}));
+    if(x.msg)card.appendChild(el('div',{class:'imsg',text:'“'+x.msg+'”'}));
+    var acts=el('div',{class:'acts'});
+    if(safeUrl(x.link))acts.appendChild(el('a',{class:'abtn',href:x.link,target:'_blank',rel:'noopener',text:'▶ Abrir música'}));
+    var wl=waLink(x.phone,'Olá '+(x.name||'')+'! Aqui é a BregaPlay sobre sua música "'+(x.song||'')+'".');
+    if(wl)acts.appendChild(el('a',{class:'abtn',href:wl,target:'_blank',rel:'noopener',text:'💬 WhatsApp'}));
+    acts.appendChild(el('button',{text:x.done?'Reabrir':'✔ Concluído',onclick:function(){inboxOp(x,'update',{done:!x.done})}}));
+    acts.appendChild(el('button',{class:'dng',text:'Excluir',onclick:function(){if(card.getAttribute('data-c')==='1')inboxOp(x,'delete');else{card.setAttribute('data-c','1');this.textContent='Confirmar'}}}));
+    card.appendChild(acts);w.appendChild(card);
+  });
+}
+function closeAdm(){document.getElementById('adm').classList.remove('open');draft=null;form=null;stopPoll();inboxState='idle'}
+function logout(){TOKEN='';try{sessionStorage.removeItem('bp_tok')}catch(e){}closeAdm();toast('Você saiu do painel')}
+async function enterAdm(){
+  var r=await api('/api/config?all=1');
+  if(r.status===401||!TOKEN){renderLogin('Sessão expirada. Entre novamente.');return}
+  draft=JSON.parse(JSON.stringify(Object.assign({interval:5,whatsapp:'',stream:'',items:[]},r.ok&&r.data?r.data:DATA)));
+  tab='slides';renderAdm();startPoll();
+}
+window.openAdm=async function(){
+  var a=document.getElementById('adm');a.classList.add('open');
+  if(TOKEN)await enterAdm();else renderLogin();
+};
+async function saveAll(){
+  if(form&&form.nf&&form.nf.files&&form.nf.files[0]){var okp=await addPending();if(!okp)return}
+  var btn=document.getElementById('savebtn');btn.disabled=true;msgSet('Publicando…');
+  var r=await api('/api/config',{method:'PUT',body:JSON.stringify(draft)});
+  if(r.status===401){renderLogin('Sessão expirada. Entre novamente.');return}
+  if(!r.ok||!r.data){msgSet((r.data&&r.data.error)||'Erro ao salvar. Tente novamente.');btn.disabled=false;return}
+  DATA=Object.assign(DATA,r.data);draft=JSON.parse(JSON.stringify(r.data));
+  renderSlider();renderWa();applyStream();
+  renderAdm('Publicado ✔ A tela inicial já foi atualizada.');
+}
+
+/* ---------- formulário dos ouvintes ---------- */
+function closeReq(){var r=document.getElementById('reqm');r.classList.remove('open');r.textContent=''}
+window.openReq=function(kind){
+  var r=document.getElementById('reqm');r.textContent='';
+  var isP=kind==='pedido';
+  var box=el('div',{class:'rbox'});
+  box.appendChild(el('div',{class:'rtop'},[el('h3',{text:isP?'🎵 Pedir música':'📤 Envie sua música'}),el('button',{type:'button',text:'✕',onclick:closeReq})]));
+  box.appendChild(el('p',{class:'rh',text:isP?'Peça sua música favorita e mande um alô! A gente toca no ar.':'Tem uma música sua ou de uma banda amiga? Mande o link para a gente ouvir e tocar na rádio.'}));
+  function field(label,props,tag){var i=el(tag||'input',props);box.appendChild(el('label',{text:label}));box.appendChild(i);return i}
+  var f={};
+  f.name=field('Seu nome *',{type:'text',maxlength:'60',placeholder:'Como podemos te chamar?'});
+  f.song=field(isP?'Música *':'Nome da música *',{type:'text',maxlength:'100'});
+  f.artist=field(isP?'Artista / Banda':'Artista / Banda *',{type:'text',maxlength:'80'});
+  if(!isP)f.link=field('Link para ouvir * (YouTube, Drive, SoundCloud…)',{type:'url',maxlength:'300',placeholder:'https://'});
+  f.msg=field(isP?'Recado / dedicatória (opcional)':'Observações (opcional)',{maxlength:'250',rows:'3'},'textarea');
+  f.phone=field('Seu WhatsApp (opcional)',{type:'text',inputmode:'numeric',maxlength:'20',placeholder:'DDD + número'});
+  var status=el('div',{class:'rstat'});
+  var send=el('button',{type:'button',class:'rsend',text:'Enviar'});
+  box.appendChild(status);box.appendChild(send);
+  var wl=waLink(DATA.whatsapp,'');
+  if(!isP&&wl)box.appendChild(el('a',{class:'rwa',href:wl,target:'_blank',rel:'noopener',text:'Prefere mandar o arquivo de áudio? Fale com a gente no WhatsApp'}));
+  function vals(){return{name:f.name.value.trim(),song:f.song.value.trim(),artist:f.artist.value.trim(),link:f.link?f.link.value.trim():'',msg:f.msg.value.trim(),phone:digits(f.phone.value)}}
+  send.onclick=async function(){
+    var v=vals();status.className='rstat';
+    if(!v.name||!v.song||(!isP&&(!v.artist||!v.link))){status.textContent='Preencha os campos com *.';status.className='rstat err';return}
+    if(v.link&&!safeUrl(v.link)){status.textContent='O link precisa começar com https://';status.className='rstat err';return}
+    send.disabled=true;status.textContent='Enviando…';
+    var rec=Object.assign({type:kind},v);
+    var r=await api('/api/inbox',{method:'POST',body:JSON.stringify(rec),headers:{}});
+    if(r.ok){
+      box.textContent='';
+      box.appendChild(el('div',{class:'rok'},[el('div',{class:'big',text:'✅'}),el('h3',{text:isP?'Pedido enviado!':'Música enviada!'}),el('p',{text:isP?'Fique ligado, sua música pode tocar a qualquer momento!':'Obrigado! Nossa equipe vai ouvir e entrar em contato.'}),el('button',{type:'button',class:'rsend',text:'Fechar',onclick:closeReq})]));
+      return;
+    }
+    send.disabled=false;
+    if(r.status===429){status.textContent='Aguarde alguns segundos antes de enviar outro.';status.className='rstat err';return}
+    var txt=(isP?'🎵 *Pedido de música*':'📤 *Música enviada*')+'\nNome: '+v.name+'\nMúsica: '+v.song+(v.artist?'\nArtista: '+v.artist:'')+(v.link?'\nLink: '+v.link:'')+(v.msg?'\nRecado: '+v.msg:'');
+    var l=waLink(DATA.whatsapp,txt);
+    if(l){status.textContent='Não conseguimos enviar pelo app agora. Envie pelo WhatsApp:';status.className='rstat err';
+      if(!box.querySelector('.rwa2'))box.insertBefore(el('a',{class:'rsend rwa2',href:l,target:'_blank',rel:'noopener',text:'Enviar pelo WhatsApp'}),send.nextSibling)}
+    else{status.textContent='Envio indisponível no momento. Tente novamente mais tarde.';status.className='rstat err'}
+  };
+  r.appendChild(el('div',{class:'rbk',onclick:closeReq}));r.appendChild(box);
+  r.classList.add('open');
+};
+
+renderSlider();renderWa();loadPublic();
+})();
+</script>
+<script>
+(function(){
+var dr=document.getElementById('drawer');
+function open(){dr.classList.add('open')}
+function close(){dr.classList.remove('open')}
+var cl=document.querySelector('.core img'),dl=document.getElementById('drlogo');if(cl&&dl)dl.src=cl.src;
+document.getElementById('menubtn').addEventListener('click',open);
+document.getElementById('drbk').addEventListener('click',close);
+document.getElementById('dradm').addEventListener('click',function(){close();if(window.openAdm)window.openAdm();else toast('Painel indisponível')});
+dr.querySelectorAll('[data-go]').forEach(function(b){b.addEventListener('click',function(){close();var t=b.getAttribute('data-go');var n=document.querySelector('nav button[data-t="'+t+'"]');if(n)n.click()})});
+})();
+</script>
+
+
+<script>
+(function(){
+var dp=null,inst=document.getElementById('instm'),btn=document.getElementById('drinst');
+function el(t,p,k){var e=document.createElement(t);if(p)for(var a in p){if(a==='text')e.textContent=p[a];else if(a==='class')e.className=p[a];else if(a.slice(0,2)==='on')e[a]=p[a];else e.setAttribute(a,p[a])}(k||[]).forEach(function(c){e.appendChild(c)});return e}
+var standalone=(window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||navigator.standalone===true;
+if(standalone&&btn)btn.style.display='none';
+if('serviceWorker' in navigator)window.addEventListener('load',function(){navigator.serviceWorker.register('/sw.js').catch(function(){})});
+window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();dp=e});
+window.addEventListener('appinstalled',function(){dp=null;if(btn)btn.style.display='none'});
+function close(){inst.classList.remove('open');inst.textContent=''}
+function sheet(){
+  inst.textContent='';
+  var b=el('div',{class:'rbox'});
+  b.appendChild(el('h3',{text:'📲 Instalar o aplicativo'}));
+  b.appendChild(el('p',{text:'Tenha a BregaPlay na tela inicial do celular, como um aplicativo, com um toque para abrir.'}));
+  var ios=/iPad|iPhone|iPod/.test(navigator.userAgent);
+  function steps(title,list){b.appendChild(el('div',{class:'pl',text:title}));list.forEach(function(s,i){b.appendChild(el('div',{class:'stp'},[el('b',{class:'n',text:String(i+1)}),el('span',{text:s})]))})}
+  var A=['Abra este site no navegador Chrome.','Toque nos três pontinhos ⋮ no canto superior.','Toque em “Instalar aplicativo” (ou “Adicionar à tela inicial”) e confirme.'];
+  var I=['Abra este site no Safari.','Toque no botão Compartilhar (quadrado com seta para cima).','Escolha “Adicionar à Tela de Início” e toque em “Adicionar”.'];
+  if(ios){steps('IPHONE (SAFARI)',I);steps('ANDROID (CHROME)',A)}else{steps('ANDROID (CHROME)',A);steps('IPHONE (SAFARI)',I)}
+  b.appendChild(el('button',{class:'bt sc',type:'button',text:'Fechar',onclick:close}));
+  inst.appendChild(el('div',{class:'rbk',onclick:close}));inst.appendChild(b);inst.classList.add('open');
+}
+if(btn)btn.addEventListener('click',async function(){
+  document.getElementById('drawer').classList.remove('open');
+  if(dp){try{dp.prompt();await dp.userChoice}catch(e){}dp=null;return}
+  sheet();
+});
+})();
+</script>
+</body></html>
