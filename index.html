@@ -363,6 +363,33 @@ nav::before{background:linear-gradient(90deg,#087bff,#20c8ff,#f5c942,#20c8ff,#08
 @media(max-width:360px){header{height:clamp(190px,58vw,220px)}.brand-logo{width:100%;height:auto;max-height:100%;object-fit:contain}.disc{width:clamp(142px,42vw,160px);height:clamp(142px,42vw,160px)}.now{margin-left:calc(24*var(--u));margin-right:calc(24*var(--u));gap:calc(16*var(--u))}.t strong{font-size:calc(34*var(--u))}.ih{width:calc(100% - 44*var(--u));gap:10px;padding-left:10px}.ih-ico{width:42px;height:42px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}
 
+
+/* Ajuste solicitado: remover a marca circular duplicada e dar mais presença ao player */
+.disc{display:none!important}
+.now{
+  margin:clamp(8px,2vw,14px) calc(28*var(--u)) 0!important;
+  height:calc(208*var(--u))!important;
+  min-height:calc(208*var(--u));
+  padding:0 calc(22*var(--u))!important;
+  gap:calc(22*var(--u))!important;
+}
+.np-cover{
+  width:calc(126*var(--u))!important;
+  height:calc(126*var(--u))!important;
+  flex:0 0 calc(126*var(--u))!important;
+}
+.t{margin-right:calc(196*var(--u))!important}
+.t small{font-size:calc(29*var(--u))!important}
+.t strong{font-size:calc(41*var(--u))!important;line-height:1.12}
+.t span{font-size:calc(29*var(--u))!important;line-height:1.2}
+@media(max-width:360px){
+ .now{margin-left:calc(20*var(--u))!important;margin-right:calc(20*var(--u))!important;height:calc(194*var(--u))!important;min-height:calc(194*var(--u));gap:calc(14*var(--u))!important;padding:0 calc(14*var(--u))!important}
+ .np-cover{width:calc(108*var(--u))!important;height:calc(108*var(--u))!important;flex-basis:calc(108*var(--u))!important}
+ .t{margin-right:calc(168*var(--u))!important}
+ .t strong{font-size:calc(34*var(--u))!important}
+ .t small,.t span{font-size:calc(25*var(--u))!important}
+}
+
 </style>
 </head>
 <body>
@@ -375,9 +402,6 @@ nav::before{background:linear-gradient(90deg,#087bff,#20c8ff,#f5c942,#20c8ff,#08
   <img class="brand-logo" src="/img/brand-header.png" alt="BregaPlay.site, a Rádio do Brega" decoding="async" fetchpriority="high">
  </div>
 </header>
-<div class="disc"><div class="ring"></div>
- <div class="core"><img src="/img/logo-novo.png" alt="BregaPlay Rádio Web"></div>
-</div>
 <div class="now">
  <div class="np-cover" id="npCover"><img class="on" src="/img/logo-novo.png" alt="" decoding="async"><img alt="" decoding="async"></div>
  <div class="t"><small>Agora Tocando:</small><div class="mq"><strong id="song">BregaPlay Ao Vivo</strong></div><div class="mq"><span id="artist">Carregando informações…</span></div></div>
