@@ -283,7 +283,15 @@ nav button svg{width:calc(52*var(--u));height:calc(52*var(--u))}
 .live.err{background:#33080b;box-shadow:inset 0 0 0 calc(2*var(--u)) #087bff}
 .live.off{background:#2b2b31;color:#d3d3da}
 .eq,.eq.l,.eq.r{clip-path:none;background:none;display:flex;align-items:flex-end;gap:calc(7*var(--u));opacity:1;filter:drop-shadow(0 0 calc(8*var(--u)) rgba(0,123,255,.65))}
-.eq i{display:block;flex:1;height:6%;border-radius:calc(3*var(--u));background:linear-gradient(0deg,#063c9a,#087bff 55%,#36caff);-webkit-mask:repeating-linear-gradient(0deg,#000 0 calc(10*var(--u)),transparent calc(10*var(--u)) calc(14*var(--u)));mask:repeating-linear-gradient(0deg,#000 0 calc(10*var(--u)),transparent calc(10*var(--u)) calc(14*var(--u)))}
+.eq i{display:block;flex:1;height:72% !important;border-radius:calc(3*var(--u));background:linear-gradient(0deg,#063c9a,#087bff 55%,#36caff);-webkit-mask:repeating-linear-gradient(0deg,#000 0 calc(10*var(--u)),transparent calc(10*var(--u)) calc(14*var(--u)));mask:repeating-linear-gradient(0deg,#000 0 calc(10*var(--u)),transparent calc(10*var(--u)) calc(14*var(--u)));transform:scaleY(.22);transform-origin:bottom;will-change:transform}
+/* Equalizador independente do JavaScript e de interações/toques na interface. */
+@keyframes bp-eq-bounce{0%{transform:scaleY(.16)}22%{transform:scaleY(.72)}48%{transform:scaleY(.34)}72%{transform:scaleY(1)}100%{transform:scaleY(.24)}}
+.app.playing .eq i{animation:bp-eq-bounce .82s ease-in-out infinite alternate}
+.app.playing .eq i:nth-child(2n){animation-duration:.66s;animation-delay:-.31s}
+.app.playing .eq i:nth-child(3n){animation-duration:.94s;animation-delay:-.57s}
+.app.playing .eq i:nth-child(4n){animation-duration:.73s;animation-delay:-.18s}
+.app.playing .eq.r i:nth-child(2n+1){animation-delay:-.42s}
+.app.playing .eq.l i:nth-child(3n+1){animation-delay:-.24s}
 .sk:disabled{opacity:.38;cursor:default}
 .tap-wrap{position:relative;z-index:3;display:flex;justify-content:center}
 .tap[hidden]{display:none}
@@ -651,46 +659,23 @@ function hookAnalyser(){
 document.addEventListener("pointerdown",function(){if(state==="playing"){gestureCtx();if(ctx&&ctx.state==="suspended")ctx.resume().then(hookAnalyser).catch(function(){});else hookAnalyser()}},{passive:true});
 
 /* ---------- equalizador ---------- */
-var EQN=10,eqBars=[],eqVals=[],eqRaf=null;
+/* As barras são animadas por CSS, não por requestAnimationFrame. Isso evita
+   congelamentos quando a pessoa toca na tela, abre o menu ou troca de seção. */
+var EQN=10,eqBars=[],eqVals=[];
 (function(){
   ["l","r"].forEach(function(side){
     var c=document.querySelector(".eq."+side);if(!c)return;c.textContent="";
-    for(var i=0;i<EQN;i++){var b=document.createElement("i");c.appendChild(b);eqBars.push({el:b,side:side,k:side==="l"?EQN-1-i:i})}
+    for(var i=0;i<EQN;i++){
+      var b=document.createElement("i");
+      b.setAttribute("aria-hidden","true");
+      c.appendChild(b);eqBars.push({el:b,side:side,k:side==="l"?EQN-1-i:i});
+    }
   });
   for(var i=0;i<EQN;i++)eqVals[i]=0;
 })();
-function eqPaint(){eqBars.forEach(function(b){var v=Math.max(.06,eqVals[b.k]);b.el.style.height=(v*100).toFixed(1)+"%"})}
-function eqTarget(k,t){
-  if(an){
-    var bins=fbuf.length,i0=Math.floor(Math.pow(k/EQN,1.5)*bins*.8)+1,i1=Math.max(i0+1,Math.floor(Math.pow((k+1)/EQN,1.5)*bins*.8)+1),s=0;
-    for(var i=i0;i<i1;i++)s+=fbuf[i];
-    return Math.min(1,Math.pow(s/((i1-i0)*255),.85)*1.35);
-  }
-  var beat=Math.pow(Math.max(0,Math.sin(t/1000*Math.PI*2*1.9)),5)*(0.5-k*.03);
-  return .3+.22*Math.sin(t/330+k*1.37)+.16*Math.sin(t/170+k*2.3+1)+.1*Math.sin(t/95+k*3.1)+beat;
-}
-function eqLoop(t){
-  var playing=state==="playing",mx=0;
-  if(an&&playing)an.getByteFrequencyData(fbuf);
-  for(var k=0;k<EQN;k++){
-    var tg=playing?Math.max(.08,Math.min(1,eqTarget(k,t))):0;
-    eqVals[k]+=(tg-eqVals[k])*(tg>eqVals[k]?.55:.14);
-    if(eqVals[k]>mx)mx=eqVals[k];
-  }
-  eqPaint();
-  if(playing||mx>.07)eqRaf=requestAnimationFrame(eqLoop);else{eqRaf=null;for(var j=0;j<EQN;j++)eqVals[j]=0;eqPaint()}
-}
-function eqSync(){
-  if(REDUCE){for(var k=0;k<EQN;k++)eqVals[k]=state==="playing"?.45:0;eqPaint();return}
-  if(!eqRaf&&(state==="playing"||eqVals.some(function(v){return v>.07})))eqRaf=requestAnimationFrame(eqLoop);
-}
-function eqWake(){
-  if(eqRaf){cancelAnimationFrame(eqRaf);eqRaf=null}
-  if(state==="playing")eqRaf=requestAnimationFrame(eqLoop);else eqSync();
-}
-document.addEventListener('visibilitychange',function(){if(document.hidden){if(eqRaf){cancelAnimationFrame(eqRaf);eqRaf=null}}else eqWake()});
-window.addEventListener('pageshow',eqWake);
-window.addEventListener('focus',eqWake);
+function eqPaint(){eqBars.forEach(function(b){b.el.style.height="72%"})}
+function eqSync(){eqPaint()}
+function eqWake(){eqPaint()}
 eqPaint();
 
 /* ---------- música atual (SHOUTcast via /api/nowplaying) ---------- */
@@ -1187,7 +1172,7 @@ syncInstall();
 </script>
 <script>
 (function(){
-var LINK='https://bregaplay-radio.vercel.app/';
+var LINK='https://bregaplay.site/';
 var MSG='🎶 Tá ligado na BregaPlay? O bregão pernambucano tem casa! ❤️🔥 Ouça nossa rádio ao vivo e compartilhe com a galera: '+LINK;
 var b=document.getElementById('shr');if(!b)return;
 var ICON=b.innerHTML,CHECK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.500"/></svg>';
@@ -1211,7 +1196,7 @@ async function copyLink(){
 }
 b.addEventListener('click',async function(){
   if(navigator.share){
-    try{await navigator.share({title:'BregaPlay Rádio Web',text:MSG});return}
+    try{await navigator.share({title:'BregaPlay Rádio Web',text:MSG,url:LINK});return}
     catch(e){if(e&&e.name==='AbortError')return}
   }
   copyLink();
