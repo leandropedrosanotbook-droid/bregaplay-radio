@@ -556,8 +556,7 @@ var IOS=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==="MacIn
 var REDUCE=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
 var BP=window.BP={};
 var STREAM="",cfg={},started=false;
-var audio=null,state="idle",intent=false,retries=0,retryT=null,stallT=null,corsOK=false,everPlayed=false,resumeOnline=false;
-var ctx=null,an=null,srcNode=null,fbuf=null;
+var audio=null,state="idle",intent=false,retries=0,retryT=null,stallT=null,resumeOnline=false;
 var meta={has:false,title:"",artist:"",loaded:false};
 
 /* ---------- estado visual ---------- */
@@ -580,11 +579,10 @@ function setState(s){
 function makeAudio(){
   if(audio)return audio;
   audio=new Audio();audio.preload="none";audio.setAttribute("playsinline","");
-  if(corsOK&&!IOS)audio.crossOrigin="anonymous";
   audio.volume=vol.value/100;
   audio.addEventListener("playing",function(){
-    clearTimeout(stallT);clearTimeout(retryT);retries=0;everPlayed=true;
-    setState("playing");hookAnalyser();pollMeta();
+    clearTimeout(stallT);clearTimeout(retryT);retries=0;
+    setState("playing");pollMeta();
   });
   audio.addEventListener("waiting",function(){
     if(!intent)return;
@@ -623,15 +621,11 @@ function startStream(){
 function handleError(){
   if(!intent)return;
   clearTimeout(stallT);
-  if(audio&&audio.crossOrigin==="anonymous"&&!everPlayed){ // CORS recusado: volta ao modo simples
-    corsOK=false;try{sessionStorage.setItem("bp_cors:"+STREAM,"0")}catch(e){}
-    teardown();audio=null;an=null;srcNode=null;startStream();return;
-  }
   if(retries>=5){intent=false;teardown();setState("error");return}
   retries++;setState("connecting");teardown();
   retryT=setTimeout(function(){if(intent)startStream()},Math.min(2000*retries,8000));
 }
-function userPlay(){retries=0;gestureCtx();startStream()}
+function userPlay(){retries=0;startStream()}
 function userPause(){intent=false;clearTimeout(retryT);teardown();setState("paused")}
 ppBtn.onclick=function(){
   if(!STREAM){toast("Streaming ainda não configurado");return}
@@ -643,21 +637,8 @@ vol.style.setProperty("--v",vol.value+"%");
 window.addEventListener("offline",function(){if(intent){resumeOnline=true;clearTimeout(stallT);teardown();setState("error")}});
 window.addEventListener("online",function(){if(resumeOnline){resumeOnline=false;retries=0;intent=true;startStream()}});
 
-/* ---------- análise de áudio (só quando o servidor libera CORS) ---------- */
-function gestureCtx(){
-  if(!corsOK||IOS||ctx)return;
-  try{var AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;ctx=new AC();
-    ctx.onstatechange=function(){if(ctx.state==="suspended"&&state==="playing")ctx.resume().catch(function(){})};
-    ctx.resume().catch(function(){})}catch(e){ctx=null}
-}
-function hookAnalyser(){
-  if(an||!ctx||!audio||audio.crossOrigin!=="anonymous")return;
-  if(ctx.state!=="running")return; // nunca liga o áudio a um contexto parado (ficaria mudo)
-  try{srcNode=ctx.createMediaElementSource(audio);an=ctx.createAnalyser();an.fftSize=256;an.smoothingTimeConstant=.8;
-    srcNode.connect(an);an.connect(ctx.destination);fbuf=new Uint8Array(an.frequencyBinCount)}catch(e){an=null}
-}
-document.addEventListener("pointerdown",function(){if(state==="playing"){gestureCtx();if(ctx&&ctx.state==="suspended")ctx.resume().then(hookAnalyser).catch(function(){});else hookAnalyser()}},{passive:true});
-
+/* ---------- áudio direto ---------- */
+/* O stream permanece ligado diretamente ao elemento Audio, sem Web Audio API. */
 /* ---------- equalizador ---------- */
 /* As barras são animadas por CSS, não por requestAnimationFrame. Isso evita
    congelamentos quando a pessoa toca na tela, abre o menu ou troca de seção. */
@@ -751,15 +732,6 @@ if("mediaSession" in navigator){try{
 }catch(e){}}
 
 /* ---------- configuração (vem do painel ADM via /api/config) ---------- */
-function probeCors(){return new Promise(function(res){
-  var key="bp_cors:"+STREAM;
-  try{var v=sessionStorage.getItem(key);if(v!==null){corsOK=v==="1";return res()}}catch(e){}
-  if(!window.fetch||IOS){corsOK=false;return res()}
-  var ac=window.AbortController?new AbortController():null,done=false;
-  function fin(ok){if(done)return;done=true;clearTimeout(to);corsOK=ok;try{sessionStorage.setItem(key,ok?"1":"0")}catch(e){}if(ac)try{ac.abort()}catch(e){}res()}
-  var to=setTimeout(function(){fin(false)},2500);
-  fetch(STREAM,{method:"HEAD",mode:"cors",cache:"no-store",signal:ac?ac.signal:undefined}).then(function(r){fin(!!r)}).catch(function(){fin(false)});
-})}
 BP.config=function(c){
   cfg=c||{};
   var s=(cfg.stream&&/^https:\/\//i.test(cfg.stream))?cfg.stream:"";
@@ -767,14 +739,14 @@ BP.config=function(c){
   if(!s){if(audio){intent=false;teardown()}clearTimeout(metaT);setState("idle");showMeta({has:false,title:"",artist:"",loaded:true});return}
   if(!started){
     started=true;pollMeta();
-    probeCors().then(function(){startStream()}); // tenta tocar sozinho; se o navegador bloquear, mostra o botão
+    startStream(); // tenta tocar sozinho; se o navegador bloquear, mostra o botão
   }else if(changed){
-    var was=intent;if(audio){intent=false;teardown();audio=null;an=null;srcNode=null}
-    probeCors().then(function(){if(was)startStream();else setState("paused")});pollMeta();
+    var was=intent;if(audio){intent=false;teardown();audio=null}
+    if(was)startStream();else setState("paused");pollMeta();
   }else pollMeta();
 };
 BP.state=function(){return state};
-BP.mode=function(){return{cors:corsOK,analyser:!!an,reduced:REDUCE}};
+BP.mode=function(){return{cors:false,analyser:false,reduced:REDUCE}};
 showMeta({has:false,title:"",artist:"",loaded:false});
 setState("idle");
 })();
