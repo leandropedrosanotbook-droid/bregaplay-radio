@@ -5,7 +5,7 @@ Funciona fora do Claude e pode ser instalado no celular como aplicativo (PWA).
 
 ## O que tem aqui
 - `index.html` — o aplicativo (mesmo design do Artifact)
-- `img/` e `icons/` — fundo, logomarca e ícones do app instalável
+- `img/` e `icons/` — nova logomarca oficial e ícones atualizados do app instalável
 - `manifest.webmanifest` e `sw.js` — tornam o site instalável
 - `api/` — servidor (funções da Vercel): login do ADM, slides/config, imagens dos slides e caixa de pedidos
 - `vercel.json`, `package.json`
@@ -36,8 +36,7 @@ Conecte ao projeto. Isso cria sozinho as variáveis `KV_REST_API_URL` e `KV_REST
 - **Config:** WhatsApp da rádio, **link do streaming** (faz o botão play tocar a rádio ao vivo) e tempo de cada slide.
 
 ## Instalar como aplicativo
-No celular, abra o site no Chrome (Android) ou Safari (iPhone) e use o botão **Instalar aplicativo** do menu ☰
-(ou ⋮ → Instalar aplicativo / Compartilhar → Adicionar à Tela de Início).
+Na tela inicial, use o botão **Instalar aplicativo**. Android e navegadores compatíveis podem abrir a confirmação nativa; no iPhone/iPad, o botão mostra o passo a passo do Safari para **Adicionar à Tela de Início**. Em computadores compatíveis, use a opção de instalação do Chrome ou Edge.
 
 ## Observações
 - Sem o banco conectado o site abre normal, mas slides, pedidos e painel não salvam.
@@ -45,3 +44,10 @@ No celular, abra o site no Chrome (Android) ou Safari (iPhone) e use o botão **
 - Música em arquivo de áudio não é enviada pelo app: o ouvinte manda um link (ou usa o atalho do WhatsApp).
 - O slide de teste que estava no Artifact não vem junto; recadastre os banners no painel.
 - Domínio próprio: Vercel → Settings → Domains.
+
+## Atualização visual
+- Identidade azul-marinho, azul elétrico e ciano aplicada ao fundo completo da aplicação.
+- Cabeçalho simplificado com a nova logomarca oficial BregaPlay.SITE.
+- Card de reprodução mantém a identificação de música e artista, mas usa sempre a logomarca quadrada no lugar da capa da faixa.
+- Botão de instalação visível na tela inicial quando o site não está instalado; usa o prompt nativo quando disponível e instruções específicas como alternativa.
+- Ícones PWA e cache do service worker atualizados para a nova identidade.

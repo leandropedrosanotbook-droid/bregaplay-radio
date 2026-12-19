@@ -19,7 +19,7 @@ html,body{margin:0;background:#000;color:#fff;font-family:"Montserrat","Poppins"
 button{font-family:inherit}a.ig,a.b{text-decoration:none;color:#fff}
 svg{display:block;flex:none}
 .app{position:relative;width:min(100vw,480px);margin:0 auto;min-height:100vh;background:var(--bg);overflow:hidden;padding-bottom:calc(235*var(--u))}
-.bg{position:absolute;inset:0;z-index:0;background:#03091e url("/img/bg.jpg") center top/100% auto no-repeat}
+.bg{position:absolute;inset:0;z-index:0;background:#061735}
 header{position:relative;z-index:2;height:calc(300*var(--u))}
 .menu,.ig{position:absolute;top:calc(100*var(--u));background:none;border:0;color:#fff;padding:0;cursor:pointer}
 .menu{left:calc(44*var(--u))}.ig{right:calc(42*var(--u));top:calc(98*var(--u))}
@@ -252,7 +252,7 @@ nav button.on::before{content:"";position:absolute;top:0;left:-60%;width:40%;hei
 
 .ih-wrap{position:relative;z-index:2;display:flex;justify-content:center}
 .ih[hidden]{display:none}
-.ih{position:relative;display:flex;align-items:center;gap:calc(16*var(--u));margin-top:calc(30*var(--u));height:calc(84*var(--u));padding:0 calc(34*var(--u)) 0 calc(14*var(--u));border-radius:calc(60*var(--u));border:0;cursor:pointer;color:#e9ebf0;font-family:inherit;font-weight:800;font-size:calc(25*var(--u));letter-spacing:calc(2.5*var(--u));background:linear-gradient(135deg,rgba(255,255,255,.09),rgba(255,255,255,.02)),#0b0b0f;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);box-shadow:0 calc(8*var(--u)) calc(26*var(--u)) rgba(0,0,0,.6),0 0 calc(24*var(--u)) rgba(0,123,255,.35);overflow:visible;animation:ihin .5s cubic-bezier(.2,.9,.25,1);transition:transform .15s}
+.ih{position:relative;width:calc(100% - 76*var(--u));justify-content:flex-start;display:flex;align-items:center;gap:calc(16*var(--u));margin-top:calc(22*var(--u));margin-bottom:calc(12*var(--u));height:calc(92*var(--u));padding:0 calc(34*var(--u)) 0 calc(14*var(--u));border-radius:calc(60*var(--u));border:0;cursor:pointer;color:#e9ebf0;font-family:inherit;font-weight:800;font-size:calc(25*var(--u));letter-spacing:calc(2.5*var(--u));background:linear-gradient(135deg,rgba(255,255,255,.09),rgba(255,255,255,.02)),#0b0b0f;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);box-shadow:0 calc(8*var(--u)) calc(26*var(--u)) rgba(0,0,0,.6),0 0 calc(24*var(--u)) rgba(0,123,255,.35);overflow:visible;animation:ihin .5s cubic-bezier(.2,.9,.25,1);transition:transform .15s}
 @keyframes ihin{from{opacity:0;transform:translateY(calc(16*var(--u)))}}
 .ih::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:calc(2.5*var(--u));background:linear-gradient(110deg,#087bff,#d9dce4,#7c7f88,#087bff);background-size:300% 100%;animation:pcflow 6s linear infinite;-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none}
 .ih::after{content:"";position:absolute;inset:-8px -6px}
@@ -261,7 +261,7 @@ nav button.on::before{content:"";position:absolute;top:0;left:-60%;width:40%;hei
 .ih-ico{flex:none;width:calc(58*var(--u));height:calc(58*var(--u));border-radius:50%;display:grid;place-items:center;color:#fff;background:radial-gradient(circle at 35% 28%,#ff5a4d,#087bff 60%,#043a94);box-shadow:0 0 calc(16*var(--u)) rgba(0,123,255,.8),inset 0 1px 0 rgba(255,255,255,.35)}
 .ih-ico svg{width:calc(32*var(--u));height:calc(32*var(--u));min-width:12px;min-height:12px;animation:ihbob 1.8s ease-in-out infinite}
 @keyframes ihbob{50%{transform:translateY(calc(4*var(--u)))}}
-.ih-tx{background:linear-gradient(180deg,#fff,#b9bcc6);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;white-space:nowrap}
+.ih-tx{background:linear-gradient(180deg,#fff,#d9efff);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;white-space:nowrap;font-size:clamp(12px,3.1vw,16px);letter-spacing:1px}
 .app{padding-bottom:calc(205*var(--u))}
 nav{bottom:calc(calc(24*var(--u)) + env(safe-area-inset-bottom,0px));height:calc(130*var(--u));padding:calc(11*var(--u))}
 nav button{font-size:calc(23*var(--u))}
@@ -298,19 +298,27 @@ nav button svg{width:calc(52*var(--u));height:calc(52*var(--u))}
 #drawer .pn{background:linear-gradient(180deg,#081a3b,#020719);border-color:#14529a}
 #drawer .it{background:linear-gradient(135deg,rgba(8,35,80,.82),rgba(3,10,28,.95));border-color:rgba(40,130,220,.28)}
 :root{--red:#087bff;--bg:#03091e;color-scheme:dark}
-html,body{background:#020719;color:#f7fbff}
-.app{background:#03091e;box-shadow:0 0 70px rgba(0,85,210,.22)}
-.bg{background:linear-gradient(180deg,rgba(2,8,28,.14),rgba(2,8,28,.5) 56%,rgba(1,5,18,.88)),url("/img/bg.jpg") center top/100% auto no-repeat,#03091e}
-header{height:calc(410*var(--u))}
-.brand{top:calc(28*var(--u));left:5%;right:5%;display:flex;justify-content:center;align-items:center}
-.brand-logo{display:block;width:100%;max-width:440px;height:auto;max-height:calc(365*var(--u));object-fit:contain;filter:drop-shadow(0 8px 20px rgba(0,80,255,.38))}
-.menu,.ig{top:calc(76*var(--u));z-index:4}
-.menu{left:calc(36*var(--u))}.ig{right:calc(36*var(--u))}
+html,body{background:#061735;color:#f7fbff}
+.app{background:#061735;box-shadow:0 0 70px rgba(0,85,210,.22)}
+/* Fundo novo: azul integral, sem reaproveitar a arte antiga vermelha/preta. */
+.bg{background:
+ radial-gradient(ellipse at 50% 4%,rgba(0,132,255,.34),transparent 38%),
+ radial-gradient(ellipse at 0% 46%,rgba(0,85,210,.22),transparent 34%),
+ radial-gradient(ellipse at 100% 76%,rgba(0,170,255,.16),transparent 32%),
+ linear-gradient(180deg,#071b49 0%,#041332 44%,#02091e 100%)}
+.bg::after{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(135deg,transparent 0 42px,rgba(40,145,255,.025) 43px 44px,transparent 45px 88px);opacity:.55}
+header{height:clamp(166px,42vw,190px)}
+.brand{top:2px;left:0;right:0;height:100%;display:flex;justify-content:center;align-items:center}
+.brand-logo{display:block;width:clamp(136px,36vw,166px);height:clamp(136px,36vw,166px);max-width:none;max-height:none;object-fit:contain;border-radius:22px;filter:drop-shadow(0 8px 22px rgba(0,115,255,.34))}
+.brand::after{content:"A RÁDIO DO BREGA";position:absolute;bottom:2px;left:0;right:0;text-align:center;color:#f5cf43;font-size:11px;font-weight:900;letter-spacing:3px;text-shadow:0 2px 8px #02091e}
+.menu{top:18px;left:16px;z-index:5;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:rgba(2,13,38,.62);border:1px solid rgba(68,166,255,.35);box-shadow:0 4px 16px rgba(0,0,0,.25)}
+.menu svg{width:23px;height:23px}
 .crown,.brand>.logo,.brand>.sub,.brand>.slogan{display:none!important}
 .disc{display:none!important}
 .now{margin:calc(8*var(--u)) calc(38*var(--u)) 0;height:calc(178*var(--u));padding:0 calc(24*var(--u));gap:calc(24*var(--u));border:calc(2.5*var(--u)) solid #087bff;border-radius:calc(28*var(--u));background:linear-gradient(115deg,rgba(5,23,65,.96),rgba(2,8,26,.97));box-shadow:0 0 calc(32*var(--u)) rgba(0,123,255,.38),inset 0 0 calc(25*var(--u)) rgba(0,150,255,.08)}
 .now>svg{color:#20baff}
-.np-cover{border-color:rgba(0,170,255,.75);box-shadow:0 0 calc(18*var(--u)) rgba(0,123,255,.45)}
+.np-cover{aspect-ratio:1/1;border-radius:calc(18*var(--u));border-color:rgba(0,170,255,.75);background:#0a204d;box-shadow:0 0 calc(18*var(--u)) rgba(0,123,255,.35)}
+.np-cover img{object-fit:contain!important;background:#0a204d;padding:0!important}
 .t small{color:#21baff}.t strong{color:#fff}.t span{color:#c6d8f3}
 .live{background:linear-gradient(135deg,#ffcb32,#d88a00);color:#071329;box-shadow:0 0 calc(18*var(--u)) rgba(255,194,40,.25)}
 .live svg{stroke:#071329}.live.on{background:linear-gradient(135deg,#087bff,#00c6ff);color:#fff}.live.on svg{stroke:#fff}
@@ -351,7 +359,7 @@ nav::before{background:linear-gradient(90deg,#087bff,#20c8ff,#f5c942,#20c8ff,#08
 .ih{box-shadow:0 calc(8*var(--u)) calc(26*var(--u)) rgba(0,0,0,.6),0 0 calc(24*var(--u)) rgba(0,123,255,.35)}
 .ih::before{background:linear-gradient(110deg,#087bff,#20c8ff,#f6c22b,#087bff)}
 .shr:active{border-color:#20c8ff;box-shadow:0 0 calc(24*var(--u)) rgba(0,170,255,.8)}
-@media(max-width:360px){.brand-logo{width:96%}.now{margin-left:calc(24*var(--u));margin-right:calc(24*var(--u));gap:calc(16*var(--u))}.t strong{font-size:calc(34*var(--u))}}
+@media(max-width:360px){.now{margin-left:calc(24*var(--u));margin-right:calc(24*var(--u));gap:calc(16*var(--u))}.t strong{font-size:calc(34*var(--u))}.ih{width:calc(100% - 44*var(--u));gap:10px;padding-left:10px}.ih-ico{width:42px;height:42px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}
 
 </style>
@@ -363,7 +371,7 @@ nav::before{background:linear-gradient(90deg,#087bff,#20c8ff,#f5c942,#20c8ff,#08
 <header>
  <button class="menu" id="menubtn" aria-label="Menu" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18"></path></svg></button>
  <div class="brand">
-  <img class="brand-logo" src="/img/brand-header.png" alt="BregaPlay.site, a Rádio do Brega" decoding="async" fetchpriority="high">
+  <img class="brand-logo" src="/img/logo-novo.png" alt="Logomarca BregaPlay.site" decoding="async" fetchpriority="high">
  </div>
 </header>
 <div class="disc"><div class="ring"></div>
@@ -391,8 +399,8 @@ nav::before{background:linear-gradient(90deg,#087bff,#20c8ff,#f5c942,#20c8ff,#08
  <a class="b s ig2" href="https://www.instagram.com/bregaplay/" target="_blank" rel="noopener"><i class="igi"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="17.3" cy="6.7" r="1" fill="#fff"></circle></svg></i><span>NOS SIGA NO INSTAGRAM</span><svg class="ch" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"></path></svg></a>
  <a class="b s wa" id="wabtn" href="#"><svg class="ic" viewBox="0 0 24 24"><path fill="#25d366" d="M12 2a10 10 0 0 0-8.6 15L2 22l5.1-1.3A10 10 0 1 0 12 2z"></path><path fill="#fff" d="M8.3 7.3c.2-.4.4-.4.6-.4h.5c.2 0 .4 0 .5.4l.7 1.7c0 .2 0 .4-.1.5l-.4.5c-.1.1-.2.3-.1.5a6 6 0 0 0 2.9 2.5c.2.1.4.1.5-.1l.6-.8c.1-.2.3-.2.5-.1l1.6.8c.2.1.3.2.3.4 0 .5-.2 1.2-.9 1.5-.6.3-1.5.4-3.1-.3a8.700 8.700 0 0 1-4-3.600c-.8-1.200-1-2.200-.4-3.100z"></path></svg><span>FALE CONOSCO NO WHATSAPP</span><svg class="ch" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"></path></svg></a>
 </div>
-<section class="slider" id="slider" aria-label="Parceiros e publicidade"></section>
 <div class="ih-wrap"><button class="ih" id="instHome" type="button" hidden aria-label="Instalar aplicativo"><span class="ih-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7.500 10.500L12 15l4.500-4.500M5 20h14"/></svg></span><span class="ih-tx">INSTALAR APLICATIVO</span></button></div>
+<section class="slider" id="slider" aria-label="Parceiros e publicidade"></section>
 </div>
 <div class="view part" id="v-participar">
  <div class="pt-head">
@@ -629,35 +637,13 @@ document.addEventListener("visibilitychange",function(){if(!document.hidden&&STR
 /* ---------- capa ---------- */
 var cvA=$("npCover")&&$("npCover").children[0],cvB=$("npCover")&&$("npCover").children[1],cvCur="";
 function setCover(url){
-  if(url===cvCur||!cvA)return;cvCur=url;
-  var show=cvA.classList.contains("on")?cvB:cvA,hide=show===cvA?cvB:cvA;
-  show.onload=function(){show.classList.add("on");hide.classList.remove("on")};
-  show.onerror=function(){if(url!==LOGO){cvCur="";setCover(LOGO)}};
-  show.src=url;
+  if(!cvA)return;cvCur=LOGO;cvA.onload=null;cvA.onerror=null;cvA.src=LOGO;cvA.classList.add("on");if(cvB)cvB.classList.remove("on");
 }
 function cacheGet(k){try{var v=JSON.parse(localStorage.getItem("bp_cv:"+k)||"null");if(v&&Date.now()-v.t<6*864e5)return v}catch(e){}return null}
 function cachePut(k,u){try{localStorage.setItem("bp_cv:"+k,JSON.stringify({u:u,t:Date.now()}))}catch(e){}}
 function loadCover(m){
-  var id=++coverReq;
-  if(!m.has||!m.artist||cfg.covers===false){setCover(LOGO);return}
-  var k=(m.artist+"|"+m.title).toLowerCase(),c=cacheGet(k);
-  if(c){setCover(c.u||LOGO);return}
-  // Primeiro tenta a arte nativa do SHOUTcast 2.x; se não existir,
-  // usa a busca de capa por artista/título no catálogo do iTunes.
-  var liveArt="/api/playingart?v="+encodeURIComponent(k);
-  var liveImg=new Image();
-  liveImg.onload=function(){if(id===coverReq){cachePut(k,liveArt);setCover(liveArt)}};
-  liveImg.onerror=function(){
-    if(id!==coverReq)return;
-    fetch("/api/cover?artist="+encodeURIComponent(m.artist)+"&title="+encodeURIComponent(m.title)).then(function(r){return r.json()}).then(function(j){
-      if(id!==coverReq)return; // a música já mudou
-      var u=j&&j.url?j.url:"";
-      if(j&&j.reason!=="erro")cachePut(k,u);
-      if(!u){setCover(LOGO);return}
-      var im=new Image();im.onload=function(){if(id===coverReq)setCover(u)};im.onerror=function(){if(id===coverReq)setCover(LOGO)};im.src=u;
-    }).catch(function(){if(id===coverReq)setCover(LOGO)});
-  };
-  liveImg.src=liveArt;
+  // A arte do player permanece sempre com a logomarca oficial.
+  setCover(LOGO);
 }
 
 /* ---------- tela de bloqueio / notificação do celular ---------- */
@@ -1050,32 +1036,37 @@ dr.querySelectorAll('[data-go]').forEach(function(b){b.addEventListener('click',
 
 <script>
 (function(){
-var dp=null,inst=document.getElementById('instm'),btn=document.getElementById('drinst');
+var dp=null,inst=document.getElementById('instm'),btn=document.getElementById('drinst'),home=document.getElementById('instHome');
 function el(t,p,k){var e=document.createElement(t);if(p)for(var a in p){if(a==='text')e.textContent=p[a];else if(a==='class')e.className=p[a];else if(a.slice(0,2)==='on')e[a]=p[a];else e.setAttribute(a,p[a])}(k||[]).forEach(function(c){e.appendChild(c)});return e}
-var standalone=(window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||navigator.standalone===true;
-if(standalone&&btn)btn.style.display='none';
+function isStandalone(){return (window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||navigator.standalone===true}
+function syncInstall(){if(home)home.hidden=isStandalone();if(btn)btn.style.display=isStandalone()?'none':''}
 if('serviceWorker' in navigator)window.addEventListener('load',function(){navigator.serviceWorker.register('/sw.js').catch(function(){})});
-window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();dp=e});
-window.addEventListener('appinstalled',function(){dp=null;if(btn)btn.style.display='none'});
+window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();dp=e;syncInstall()});
+window.addEventListener('appinstalled',function(){dp=null;syncInstall()});
 function close(){inst.classList.remove('open');inst.textContent=''}
 function sheet(){
   inst.textContent='';
   var b=el('div',{class:'rbox'});
   b.appendChild(el('h3',{text:'📲 Instalar o aplicativo'}));
-  b.appendChild(el('p',{text:'Tenha a BregaPlay na tela inicial do celular, como um aplicativo, com um toque para abrir.'}));
-  var ios=/iPad|iPhone|iPod/.test(navigator.userAgent);
+  b.appendChild(el('p',{text:'Adicione a BregaPlay à tela inicial para abrir como aplicativo, sem precisar procurar o site no navegador.'}));
+  var ua=navigator.userAgent,ios=/iPad|iPhone|iPod/.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1),android=/Android/i.test(ua);
   function steps(title,list){b.appendChild(el('div',{class:'pl',text:title}));list.forEach(function(s,i){b.appendChild(el('div',{class:'stp'},[el('b',{class:'n',text:String(i+1)}),el('span',{text:s})]))})}
-  var A=['Abra este site no navegador Chrome.','Toque nos três pontinhos ⋮ no canto superior.','Toque em “Instalar aplicativo” (ou “Adicionar à tela inicial”) e confirme.'];
-  var I=['Abra este site no Safari.','Toque no botão Compartilhar (quadrado com seta para cima).','Escolha “Adicionar à Tela de Início” e toque em “Adicionar”.'];
-  if(ios){steps('IPHONE (SAFARI)',I);steps('ANDROID (CHROME)',A)}else{steps('ANDROID (CHROME)',A);steps('IPHONE (SAFARI)',I)}
+  var A=['Abra a BregaPlay no Google Chrome.','Toque no menu ⋮ do navegador.','Escolha “Instalar aplicativo” ou “Adicionar à tela inicial” e confirme.'];
+  var I=['Abra a BregaPlay no Safari.','Toque em Compartilhar (quadrado com seta para cima).','Escolha “Adicionar à Tela de Início” e confirme em “Adicionar”.'];
+  var D=['No Chrome ou Edge, abra o menu do navegador.','Escolha “Instalar BregaPlay” ou “Instalar este site como aplicativo”.','Confirme a instalação na janela exibida.'];
+  if(ios)steps('IPHONE / IPAD (SAFARI)',I);else if(android)steps('ANDROID',A);else steps('COMPUTADOR',D);
   b.appendChild(el('button',{class:'bt sc',type:'button',text:'Fechar',onclick:close}));
   inst.appendChild(el('div',{class:'rbk',onclick:close}));inst.appendChild(b);inst.classList.add('open');
 }
-if(btn)btn.addEventListener('click',async function(){
-  document.getElementById('drawer').classList.remove('open');
-  if(dp&&!dp.__bpUsed){dp.__bpUsed=true;try{dp.prompt();await dp.userChoice}catch(e){}dp=null;window.dispatchEvent(new Event('bp-install-used'));return}
+async function install(){
+  if(isStandalone()){toast('A BregaPlay já está instalada neste dispositivo.');syncInstall();return}
+  if(dp&&!dp.__bpUsed){var e=dp;e.__bpUsed=true;try{e.prompt();var choice=await e.userChoice;if(choice&&choice.outcome==='accepted'){} }catch(x){}dp=null;return}
   sheet();
-});
+}
+window.bpInstallAction=install;
+if(btn)btn.addEventListener('click',function(){document.getElementById('drawer').classList.remove('open');install()});
+if(home)home.addEventListener('click',install);
+syncInstall();
 })();
 </script>
 <script>
@@ -1109,28 +1100,6 @@ b.addEventListener('click',async function(){
   }
   copyLink();
 });
-})();
-</script>
-<script>
-(function(){
-var b=document.getElementById('instHome');if(!b)return;
-var ev=null;
-function isStandalone(){
-  try{if(window.matchMedia&&(matchMedia('(display-mode: standalone)').matches||matchMedia('(display-mode: window-controls-overlay)').matches))return true}catch(e){}
-  return navigator.standalone===true;
-}
-function refresh(){b.hidden=!(ev&&!ev.__bpUsed&&!isStandalone())}
-window.addEventListener('beforeinstallprompt',function(e){ev=e;refresh()});
-window.addEventListener('appinstalled',function(){ev=null;refresh()});
-window.addEventListener('bp-install-used',function(){ev=null;refresh()});
-try{var mq=matchMedia('(display-mode: standalone)');if(mq.addEventListener)mq.addEventListener('change',refresh);else if(mq.addListener)mq.addListener(refresh)}catch(e){}
-b.addEventListener('click',async function(){
-  if(!ev||ev.__bpUsed)return;
-  var e=ev;e.__bpUsed=true;b.disabled=true;
-  try{e.prompt();await e.userChoice}catch(x){}
-  ev=null;b.disabled=false;refresh();
-});
-refresh();
 })();
 </script>
 </body></html>
