@@ -1,5 +1,5 @@
-const CACHE = 'bregaplay-v1';
-const SHELL = ['/', '/img/bg.jpg', '/img/logo.jpg', '/icons/icon-192.png'];
+const CACHE = 'bregaplay-v2';
+const SHELL = ['/', '/img/bg.jpg', '/img/logo-novo.png', '/img/brand-header.png', '/icons/icon-192.png'];
 
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(SHELL)).then(() => self.skipWaiting()));

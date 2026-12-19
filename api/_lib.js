@@ -43,7 +43,7 @@ function readBody(req) {
   try { return JSON.parse(req.body || '{}'); } catch (e) { return {}; }
 }
 
-const DEFAULT_CONFIG = { interval: 5, whatsapp: '', stream: '', items: [] };
+const DEFAULT_CONFIG = { interval: 5, whatsapp: '', stream: '', sid: '1', metaInterval: 12, covers: true, items: [] };
 
 async function getConfig() {
   try {

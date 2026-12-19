@@ -7,6 +7,9 @@ function sanitize(input) {
     interval: Math.min(30, Math.max(2, parseInt(input.interval, 10) || 5)),
     whatsapp: digits(input.whatsapp),
     stream: httpsUrl(input.stream),
+    sid: String(input.sid || '1').replace(/\D/g, '').slice(0, 3) || '1',
+    metaInterval: Math.min(60, Math.max(5, parseInt(input.metaInterval, 10) || 12)),
+    covers: input.covers !== false,
     items: [],
   };
   (Array.isArray(input.items) ? input.items : []).slice(0, 20).forEach((it) => {
