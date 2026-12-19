@@ -300,25 +300,26 @@ nav button svg{width:calc(52*var(--u));height:calc(52*var(--u))}
 :root{--red:#087bff;--bg:#03091e;color-scheme:dark}
 html,body{background:#061735;color:#f7fbff}
 .app{background:#061735;box-shadow:0 0 70px rgba(0,85,210,.22)}
-/* Fundo novo: azul integral, sem reaproveitar a arte antiga vermelha/preta. */
+/* Identidade azul com a fotografia de Recife e a bandeira de Pernambuco preservadas. */
 .bg{background:
- radial-gradient(ellipse at 50% 4%,rgba(0,132,255,.34),transparent 38%),
- radial-gradient(ellipse at 0% 46%,rgba(0,85,210,.22),transparent 34%),
- radial-gradient(ellipse at 100% 76%,rgba(0,170,255,.16),transparent 32%),
- linear-gradient(180deg,#071b49 0%,#041332 44%,#02091e 100%)}
-.bg::after{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(135deg,transparent 0 42px,rgba(40,145,255,.025) 43px 44px,transparent 45px 88px);opacity:.55}
-header{height:clamp(166px,42vw,190px)}
-.brand{top:2px;left:0;right:0;height:100%;display:flex;justify-content:center;align-items:center}
-.brand-logo{display:block;width:clamp(136px,36vw,166px);height:clamp(136px,36vw,166px);max-width:none;max-height:none;object-fit:contain;border-radius:22px;filter:drop-shadow(0 8px 22px rgba(0,115,255,.34))}
-.brand::after{content:"A RÁDIO DO BREGA";position:absolute;bottom:2px;left:0;right:0;text-align:center;color:#f5cf43;font-size:11px;font-weight:900;letter-spacing:3px;text-shadow:0 2px 8px #02091e}
-.menu{top:18px;left:16px;z-index:5;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:rgba(2,13,38,.62);border:1px solid rgba(68,166,255,.35);box-shadow:0 4px 16px rgba(0,0,0,.25)}
-.menu svg{width:23px;height:23px}
+ linear-gradient(180deg,rgba(3,19,57,.10) 0%,rgba(3,18,53,.28) 28%,rgba(2,12,37,.76) 66%,#061735 100%),
+ url("/img/bg.jpg") center top/100% auto no-repeat,
+ linear-gradient(180deg,#09265d 0%,#061735 100%)}
+.bg::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(110deg,rgba(0,92,210,.12),transparent 45%,rgba(0,120,255,.12));}
+header{height:clamp(205px,58vw,280px);}
+.brand{position:absolute;top:0;left:0;right:0;width:100%;height:100%;display:flex;justify-content:center;align-items:flex-start;overflow:hidden;}
+.brand-logo{display:block;width:100%;height:auto;max-width:560px;max-height:100%;object-fit:contain;object-position:center top;border-radius:0;filter:drop-shadow(0 5px 18px rgba(0,30,100,.35));}
+.brand::after{display:none!important}
+.menu{top:16px;left:14px;z-index:5;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:rgba(2,13,38,.58);border:1px solid rgba(68,166,255,.35);box-shadow:0 4px 16px rgba(0,0,0,.25)}
+.menu svg{width:22px;height:22px}
+.disc{display:block!important;width:clamp(150px,42vw,190px);height:clamp(150px,42vw,190px);margin:clamp(4px,1.5vw,12px) auto 0}
+.core{background:radial-gradient(circle at 50% 35%,#123b7a,#061735 75%)!important;border:3px solid #168fff!important;box-shadow:0 0 30px rgba(0,123,255,.58),inset 0 0 24px rgba(0,180,255,.2)!important;overflow:hidden}
+.core img{object-fit:contain!important;background:#061735;padding:3px}
 .crown,.brand>.logo,.brand>.sub,.brand>.slogan{display:none!important}
-.disc{display:none!important}
 .now{margin:calc(8*var(--u)) calc(38*var(--u)) 0;height:calc(178*var(--u));padding:0 calc(24*var(--u));gap:calc(24*var(--u));border:calc(2.5*var(--u)) solid #087bff;border-radius:calc(28*var(--u));background:linear-gradient(115deg,rgba(5,23,65,.96),rgba(2,8,26,.97));box-shadow:0 0 calc(32*var(--u)) rgba(0,123,255,.38),inset 0 0 calc(25*var(--u)) rgba(0,150,255,.08)}
 .now>svg{color:#20baff}
 .np-cover{aspect-ratio:1/1;border-radius:calc(18*var(--u));border-color:rgba(0,170,255,.75);background:#0a204d;box-shadow:0 0 calc(18*var(--u)) rgba(0,123,255,.35)}
-.np-cover img{object-fit:contain!important;background:#0a204d;padding:0!important}
+.np-cover img{object-fit:contain!important;background:#071b49;padding:2px!important}
 .t small{color:#21baff}.t strong{color:#fff}.t span{color:#c6d8f3}
 .live{background:linear-gradient(135deg,#ffcb32,#d88a00);color:#071329;box-shadow:0 0 calc(18*var(--u)) rgba(255,194,40,.25)}
 .live svg{stroke:#071329}.live.on{background:linear-gradient(135deg,#087bff,#00c6ff);color:#fff}.live.on svg{stroke:#fff}
@@ -359,7 +360,7 @@ nav::before{background:linear-gradient(90deg,#087bff,#20c8ff,#f5c942,#20c8ff,#08
 .ih{box-shadow:0 calc(8*var(--u)) calc(26*var(--u)) rgba(0,0,0,.6),0 0 calc(24*var(--u)) rgba(0,123,255,.35)}
 .ih::before{background:linear-gradient(110deg,#087bff,#20c8ff,#f6c22b,#087bff)}
 .shr:active{border-color:#20c8ff;box-shadow:0 0 calc(24*var(--u)) rgba(0,170,255,.8)}
-@media(max-width:360px){.now{margin-left:calc(24*var(--u));margin-right:calc(24*var(--u));gap:calc(16*var(--u))}.t strong{font-size:calc(34*var(--u))}.ih{width:calc(100% - 44*var(--u));gap:10px;padding-left:10px}.ih-ico{width:42px;height:42px}}
+@media(max-width:360px){header{height:clamp(190px,58vw,220px)}.brand-logo{width:100%;height:auto;max-height:100%;object-fit:contain}.disc{width:clamp(142px,42vw,160px);height:clamp(142px,42vw,160px)}.now{margin-left:calc(24*var(--u));margin-right:calc(24*var(--u));gap:calc(16*var(--u))}.t strong{font-size:calc(34*var(--u))}.ih{width:calc(100% - 44*var(--u));gap:10px;padding-left:10px}.ih-ico{width:42px;height:42px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}
 
 </style>
@@ -371,7 +372,7 @@ nav::before{background:linear-gradient(90deg,#087bff,#20c8ff,#f5c942,#20c8ff,#08
 <header>
  <button class="menu" id="menubtn" aria-label="Menu" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18"></path></svg></button>
  <div class="brand">
-  <img class="brand-logo" src="/img/logo-novo.png" alt="Logomarca BregaPlay.site" decoding="async" fetchpriority="high">
+  <img class="brand-logo" src="/img/brand-header.png" alt="BregaPlay.site, a Rádio do Brega" decoding="async" fetchpriority="high">
  </div>
 </header>
 <div class="disc"><div class="ring"></div>
