@@ -1,0 +1,29 @@
+BREgapLAY | ATUALIZAÇÃO COMUNIDADE + PAINEL ADM
+
+O QUE FOI ATUALIZADO
+- Painel ADM redesenhado como CRM, com navegação lateral e dashboard.
+- Usuários: busca, edição de dados, bloqueio, reativação, exclusão e exportação CSV.
+- Batalhas: criar, editar, pausar, ativar, encerrar, definir período e trocar alternativas/fotos.
+- Enquetes: criar e editar alternativas com foto, nome e descrição.
+- Comunidade: mural de publicações, curtidas e envio de publicações para moderação.
+- Moderação: aprovar, rejeitar ou excluir publicações.
+- Dados persistidos no Redis/Upstash da Vercel.
+
+IMPORTANTE PARA HOSPEDAR
+1. Faça backup da versão atual antes de substituir.
+2. Extraia este ZIP e envie TODOS os arquivos e pastas para o mesmo projeto Vercel, substituindo a versão anterior.
+3. Não envie somente o index.html. As novas funções dependem dos arquivos da pasta api/.
+4. Mantenha as variáveis de ambiente já configuradas na Vercel:
+   ADMIN_PASSWORD
+   UPSTASH_REDIS_REST_URL e UPSTASH_REDIS_REST_TOKEN
+   ou KV_REST_API_URL e KV_REST_API_TOKEN
+   SESSION_SECRET (se já estiver configurada)
+5. Não apague nem troque os valores dessas variáveis. Não coloque senhas dentro dos arquivos.
+6. Depois do deploy, abra o site, entre no menu e acesse Painel ADM.
+7. A primeira batalha “Priscila Senna x Raphaela Santos” é criada automaticamente se ainda não houver uma batalha cadastrada. Edite e adicione as fotos em ADM > Batalhas.
+8. Teste cadastro, voto, criação de enquete, publicação e aprovação no painel.
+
+OBSERVAÇÕES
+- O ZIP foi validado por análise de sintaxe JavaScript e testes locais simulados das APIs (login, perfil, voto, criação de enquete e bloqueio de usuário).
+- Não foi possível testar a conexão real com o Redis da sua conta Vercel nem publicar o ZIP diretamente no seu projeto.
+- As fotos das alternativas podem ser carregadas e trocadas no painel. A batalha inicial vem com os nomes já cadastrados e espaços para inserir as fotos oficiais.

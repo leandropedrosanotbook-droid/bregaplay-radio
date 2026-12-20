@@ -7,7 +7,7 @@ Funciona fora do Claude e pode ser instalado no celular como aplicativo (PWA).
 - `index.html` — o aplicativo (mesmo design do Artifact)
 - `img/` e `icons/` — nova logomarca oficial e ícones atualizados do app instalável
 - `manifest.webmanifest` e `sw.js` — tornam o site instalável
-- `api/` — servidor (funções da Vercel): login do ADM, slides/config, imagens, caixa de pedidos e comunidade (perfis/votos/gestão administrativa)
+- `api/` — servidor (funções da Vercel): login do ADM, slides/config, imagens, caixa de pedidos e comunidade (perfis/votos)
 - `vercel.json`, `package.json`
 
 ## Passo a passo (uns 10 minutos)
@@ -33,18 +33,15 @@ Conecte ao projeto. Isso cria sozinho as variáveis `KV_REST_API_URL` e `KV_REST
 - Abra o site → botão ☰ → **Painel ADM** → digite a senha.
 - **Slides:** adicione banners (1200 × 525 px), reordene, ative/desative, exclua. Toque em **Salvar e publicar** — vale na hora para todos.
 - **Pedidos / Enviadas:** lista dos pedidos e músicas enviados pelos ouvintes (atualiza sozinha a cada 10 s). Dá para marcar como concluído, abrir o link ou chamar o ouvinte no WhatsApp.
-- **Comunidade:** painel de cadastros com busca, visualização de WhatsApp (somente ADM), edição de nome/cidade/bairro/telefone, bloqueio, reativação, exclusão e exportação CSV.
-- **Enquetes:** criar votações com 2 a 6 opções, descrição e data opcional de encerramento; pausar, reativar e excluir, acompanhando os resultados. As enquetes ativas aparecem automaticamente na aba Comunidade.
 - **Config:** WhatsApp da rádio, **link do streaming** (faz o botão play tocar a rádio ao vivo) e tempo de cada slide.
 
 ## Comunidade BregaPlay (novo)
 - Nova aba **Comunidade** na navegação inferior.
 - Cadastro de perfil com foto opcional, nome/apelido, WhatsApp, cidade e bairro.
 - O WhatsApp fica privado e não é exibido no ranking público. Nome, foto e localização podem aparecer na comunidade.
-- Votação da Batalha do Brega, enquetes dinâmicas e ranking agregado por bairro/cidade.
-- Moderação administrativa de usuários e enquetes protegida pela sessão do Painel ADM.
+- Votação da Batalha do Brega e ranking agregado por bairro/cidade.
 - Os perfis e votos são guardados no Upstash Redis já usado pelo projeto. Não é necessário criar outro banco.
-- O WhatsApp é coletado, mas não há verificação por código nesta versão. A identificação do perfil usa o cadastro salvo no aparelho; para uma comunidade com autenticação forte, recomenda-se adicionar confirmação por SMS/WhatsApp antes de abrir amplamente as votações. O perfil fica salvo no aparelho usado para o cadastro.
+- O WhatsApp é coletado, mas não há verificação por código nesta versão. O perfil fica salvo no aparelho usado para o cadastro.
 - `preview-comunidade.html` é uma prévia visual independente, com dados fictícios e interações demonstrativas. Ela não grava cadastros ou votos reais.
 
 ## Instalar como aplicativo
@@ -63,3 +60,23 @@ Na tela inicial, use o botão **Instalar aplicativo**. Android e navegadores com
 - Card de reprodução mantém a identificação de música e artista, mas usa sempre a logomarca quadrada no lugar da capa da faixa.
 - Botão de instalação visível na tela inicial quando o site não está instalado; usa o prompt nativo quando disponível e instruções específicas como alternativa.
 - Ícones PWA e cache do service worker atualizados para a nova identidade.
+
+
+## Atualização: Comunidade + CRM administrativo
+
+Esta versão adiciona:
+- Gestão de perfis (consulta, pesquisa, edição, bloqueio, reativação, exclusão e exportação CSV).
+- Batalhas configuráveis, com título, descrição, período, status e até seis alternativas com imagem.
+- Enquetes configuráveis com alternativas visuais.
+- Publicações da comunidade com fila de moderação (pendente, aprovada ou rejeitada) e curtidas.
+- Dashboard administrativo com indicadores e navegação por áreas.
+- API administrativa protegida pelo mesmo token de sessão do painel ADM.
+
+### Banco de dados
+A comunidade usa Redis/Upstash já configurado pelo projeto. Mantenha na Vercel as variáveis `ADMIN_PASSWORD` e o par de variáveis Redis (`UPSTASH_REDIS_REST_URL` / `UPSTASH_REDIS_REST_TOKEN` ou `KV_REST_API_URL` / `KV_REST_API_TOKEN`). Não coloque senhas no código nem no ZIP.
+
+### Primeira batalha
+Se ainda não existir uma batalha cadastrada, a API cria automaticamente a batalha inicial “Priscila Senna x Raphaela Santos”. Entre no ADM > Batalhas para editar nomes, fotos, descrições, datas ou substituir as opções.
+
+### Moderação
+Publicações enviadas por ouvintes entram como pendentes e só aparecem no mural depois da aprovação em ADM > Moderação.
