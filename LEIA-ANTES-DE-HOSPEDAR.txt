@@ -24,6 +24,6 @@ IMPORTANTE PARA HOSPEDAR
 8. Teste cadastro, voto, criação de enquete, publicação e aprovação no painel.
 
 OBSERVAÇÕES
-- O ZIP foi validado por análise de sintaxe JavaScript e testes locais simulados das APIs (login, perfil, voto, criação de enquete e bloqueio de usuário).
-- Não foi possível testar a conexão real com o Redis da sua conta Vercel nem publicar o ZIP diretamente no seu projeto.
+- Foram verificadas a sintaxe dos arquivos JavaScript, a leitura do HTML, a presença dos principais arquivos visuais e a integridade do ZIP.
+- A conexão real com o Redis da sua conta Vercel e o funcionamento em produção ainda precisam ser conferidos após o deploy. O ZIP não foi publicado diretamente no seu projeto.
 - As fotos das alternativas podem ser carregadas e trocadas no painel. A batalha inicial vem com os nomes já cadastrados e espaços para inserir as fotos oficiais.
