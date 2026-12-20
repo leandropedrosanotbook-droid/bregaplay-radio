@@ -472,10 +472,12 @@ header::after{content:"";position:absolute;left:12%;right:12%;bottom:0;height:1p
 
 
 /* CABEÇALHO APROVADO: comunidade do Recife e marca central */
-header.community-header{height:clamp(190px,52vw,250px)!important;position:relative;isolation:isolate;overflow:hidden;background-image:linear-gradient(180deg,rgba(2,13,39,.10),rgba(2,13,39,.20) 55%,rgba(3,17,48,.58)),url('/img/header-comunidade-recife.jpg');background-size:100% 100%;background-position:center;background-repeat:no-repeat;}
-header.community-header .brand{display:none!important}
+header.community-header{height:clamp(190px,52vw,250px)!important;position:relative;isolation:isolate;overflow:hidden;background-image:linear-gradient(180deg,rgba(2,13,39,.22),rgba(2,13,39,.34) 55%,rgba(3,17,48,.66)),url('/img/header-comunidade-recife-clean.jpg');background-size:cover;background-position:center;background-repeat:no-repeat;}
+header.community-header .brand{position:absolute!important;inset:0!important;display:flex!important;align-items:center!important;justify-content:center!important;overflow:hidden!important;pointer-events:none!important}
+header.community-header .brand-logo{display:block!important;width:90%!important;height:94%!important;max-width:390px!important;max-height:238px!important;object-fit:contain!important;object-position:center!important;aspect-ratio:auto!important;filter:drop-shadow(0 5px 14px rgba(0,0,0,.55))!important;border:0!important;background:transparent!important}
 header.community-header .menu{top:14px!important;left:14px!important;z-index:6!important;background:rgba(2,13,38,.76)!important;border:1px solid rgba(68,166,255,.55)!important;box-shadow:0 4px 16px rgba(0,0,0,.4)!important}
-@media(min-width:700px){header.community-header{height:clamp(230px,34vw,320px)!important;background-size:100% 100%}}
+@media(min-width:700px){header.community-header{height:clamp(230px,34vw,320px)!important;background-size:cover!important}header.community-header .brand-logo{max-width:430px!important;max-height:290px!important}}
+@media(max-width:360px){header.community-header .brand-logo{width:92%!important;height:92%!important;max-width:330px!important}}
 
 </style>
 
@@ -504,7 +506,7 @@ header.community-header .menu{top:14px!important;left:14px!important;z-index:6!i
 <div id="v-radio">
 <header class="community-header">
  <button class="menu" id="menubtn" aria-label="Menu" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18"></path></svg></button>
- <div class="brand" aria-label="BregaPlay.site"></div>
+ <div class="brand" aria-label="BregaPlay.site"><img class="brand-logo" src="/img/brand-header-upload.png" alt="BregaPlay.site" decoding="async"></div>
 </header>
 <div class="now">
  <div class="np-cover" id="npCover"><img class="on" src="/img/logo-novo.png" alt="" decoding="async"><img alt="" decoding="async"></div>
