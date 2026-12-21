@@ -1,5 +1,7 @@
 const crypto = require('crypto');
 const { redis, clientIp, readBody, digits } = require('./_lib');
+const { notifyAdmin } = require('./_push-lib');
+async function notify(title,body,url){try{await notifyAdmin(title,body,url)}catch(e){/* push não pode interromper a ação principal */}}
 const clean=(v,n)=>String(v||'').replace(/[\u0000-\u001f<>]/g,' ').trim().slice(0,n);
 const PHOTO_MAX=480*1024;
 async function get(key,fallback){const raw=await redis(['GET',key]);try{return raw?JSON.parse(raw):fallback}catch(e){return fallback}}
@@ -39,6 +41,7 @@ module.exports=async(req,res)=>{
    if(profiles.some(p=>p.whatsapp===phone))return res.status(409).json({error:'Este WhatsApp já possui um perfil.'});
    const profile={id:crypto.randomBytes(16).toString('hex'),name,whatsapp:phone,city,neighborhood,photo,createdAt:Date.now(),blocked:false};
    profiles.push(profile);await set('community:profiles',profiles.slice(-5000));
+   await notify('Novo ouvinte cadastrado',profile.name+' entrou na comunidade • '+profile.neighborhood+' / '+profile.city,'/');
    return res.status(201).json({profile:{id:profile.id,name,city,neighborhood,photo}});
   }
   if(action==='vote'){
@@ -51,6 +54,7 @@ module.exports=async(req,res)=>{
    const once=await redis(['SET','community:vote:'+battle.id+':'+p.id,opt.id,'NX','EX',60*60*24*90]);
    if(!once)return res.status(409).json({error:'Seu voto já foi registrado nesta batalha.'});
    const votes=await get('community:votes',{});votes[battle.id]=votes[battle.id]||{};votes[battle.id][opt.id]=(Number(votes[battle.id][opt.id])||0)+1;await set('community:votes',votes);
+   await notify('Novo voto na batalha',p.name+' votou em '+opt.name+' • '+battle.title,'/');
    return res.status(200).json({ok:true,votes:votes[battle.id]});
   }
   if(action==='poll-vote'){
@@ -61,19 +65,27 @@ module.exports=async(req,res)=>{
    const once=await redis(['SET','community:pollvote:'+poll.id+':'+p.id,opt.id,'NX','EX',60*60*24*90]);
    if(!once)return res.status(409).json({error:'Você já votou nesta enquete.'});
    const votes=await get('community:votes',{});votes[poll.id]=votes[poll.id]||{};votes[poll.id][opt.id]=(Number(votes[poll.id][opt.id])||0)+1;await set('community:votes',votes);
+   await notify('Novo voto em enquete',p.name+' votou em '+opt.name+' • '+poll.title,'/');
    return res.status(200).json({ok:true,votes:votes[poll.id]});
   }
   if(action==='post'){
    const p=profiles.find(x=>x.id===String(b.profileId||'')&&!x.blocked);if(!p)return res.status(400).json({error:'Entre no seu perfil para publicar.'});
    const text=clean(b.text,500);if(text.length<2)return res.status(400).json({error:'Escreva uma publicação.'});
    const posts=await get('community:posts',[]);const item={id:crypto.randomBytes(12).toString('hex'),profileId:p.id,name:p.name,city:p.city,neighborhood:p.neighborhood,photo:p.photo,text,createdAt:Date.now(),status:'pending',likes:0};
-   posts.push(item);await set('community:posts',posts.slice(-1000));return res.status(201).json({ok:true,post:{...item}});
+   posts.push(item);await set('community:posts',posts.slice(-1000));await notify('Nova publicação recebida',p.name+' publicou na comunidade. Aguardando moderação.','/');return res.status(201).json({ok:true,post:{...item}});
+  }
+  if(action==='comment'){
+   const p=profiles.find(x=>x.id===String(b.profileId||'')&&!x.blocked);if(!p)return res.status(400).json({error:'Entre no seu perfil para comentar.'});
+   const text=clean(b.text,300);if(text.length<1)return res.status(400).json({error:'Escreva um comentário.'});
+   const posts=await get('community:posts',[]),item=posts.find(x=>x.id===String(b.postId||'')&&x.status==='published');if(!item)return res.status(404).json({error:'Publicação não encontrada.'});
+   item.comments=Array.isArray(item.comments)?item.comments:[];const comment={id:crypto.randomBytes(10).toString('hex'),profileId:p.id,name:p.name,photo:p.photo,text,createdAt:Date.now()};item.comments.push(comment);item.comments=item.comments.slice(-200);await set('community:posts',posts);
+   await notify('Novo comentário',p.name+' comentou na publicação de '+item.name+'.','/');return res.status(201).json({ok:true,comment});
   }
   if(action==='like'){
    const p=profiles.find(x=>x.id===String(b.profileId||'')&&!x.blocked);if(!p)return res.status(400).json({error:'Entre no seu perfil para curtir.'});
    const posts=await get('community:posts',[]),item=posts.find(x=>x.id===String(b.postId||'')&&x.status==='published');if(!item)return res.status(404).json({error:'Publicação não encontrada.'});
    const key='community:like:'+item.id+':'+String(b.profileId||'');const once=await redis(['SET',key,'1','NX','EX',60*60*24*90]);if(!once)return res.status(409).json({error:'Você já curtiu esta publicação.'});
-   item.likes=(Number(item.likes)||0)+1;await set('community:posts',posts);return res.status(200).json({ok:true,likes:item.likes});
+   item.likes=(Number(item.likes)||0)+1;await set('community:posts',posts);await notify('Nova curtida',p.name+' curtiu uma publicação de '+item.name+'.','/');return res.status(200).json({ok:true,likes:item.likes});
   }
   return res.status(400).json({error:'Ação inválida.'});
  }catch(e){return res.status(503).json({error:'Banco de dados indisponível. Confira a conexão Redis/Upstash na Vercel.'})}

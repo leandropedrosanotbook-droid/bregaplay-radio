@@ -80,3 +80,7 @@ Se ainda não existir uma batalha cadastrada, a API cria automaticamente a batal
 
 ### Moderação
 Publicações enviadas por ouvintes entram como pendentes e só aparecem no mural depois da aprovação em ADM > Moderação.
+
+## Notificações push
+
+O projeto inclui Web Push via `web-push`. Configure na Vercel as variáveis `VAPID_PUBLIC_KEY`, `VAPID_PRIVATE_KEY` e `VAPID_SUBJECT` antes de habilitar o recurso. O administrador ativa cada dispositivo pelo menu **Notificações push**; ouvintes autorizam o recebimento pelo botão **Ativar avisos** na Comunidade. As movimentações notificadas incluem cadastros, publicações, curtidas, comentários, votos em batalhas e votos em enquetes.

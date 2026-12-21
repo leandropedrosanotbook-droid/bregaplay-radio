@@ -1,5 +1,5 @@
-const CACHE = 'bregaplay-v6-crm-comunidade';
-const SHELL = ['/', '/img/bg.jpg', '/img/brand-header-upload.png', '/img/logo-novo.png', '/icons/icon-192.png', '/icons/icon-512.png'];
+const CACHE = 'bregaplay-v7-social-push';
+const SHELL = ['/', '/img/bg.jpg', '/img/brand-header-upload.png', '/img/logo-novo.png', '/img/header-comunidade-recife-clean.jpg', '/icons/icon-192.png', '/icons/icon-512.png'];
 
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(SHELL)).then(() => self.skipWaiting()));
@@ -19,4 +19,26 @@ self.addEventListener('fetch', (e) => {
     return;
   }
   e.respondWith(caches.match(req).then((hit) => hit || fetch(req).then((r) => { const c = r.clone(); caches.open(CACHE).then((x) => x.put(req, c)); return r; })));
+});
+
+self.addEventListener('push', (event) => {
+  let data = {};
+  try { data = event.data ? event.data.json() : {}; } catch (_) { data = { body: event.data ? event.data.text() : '' }; }
+  const title = data.title || 'BregaPlay';
+  event.waitUntil(self.registration.showNotification(title, {
+    body: data.body || 'Tem novidade na BregaPlay!',
+    icon: data.icon || '/icons/icon-192.png',
+    badge: data.badge || '/icons/icon-192.png',
+    tag: data.tag || 'bregaplay-notification',
+    data: { url: data.url || '/' },
+    vibrate: [120, 60, 120]
+  }));
+});
+self.addEventListener('notificationclick', (event) => {
+  event.notification.close();
+  const target = new URL((event.notification.data && event.notification.data.url) || '/', self.location.origin).href;
+  event.waitUntil(self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then((clients) => {
+    for (const client of clients) { if (client.url === target && 'focus' in client) return client.focus(); }
+    return self.clients.openWindow ? self.clients.openWindow(target) : undefined;
+  }));
 });
