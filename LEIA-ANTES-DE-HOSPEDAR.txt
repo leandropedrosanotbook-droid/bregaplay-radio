@@ -27,3 +27,18 @@ OBSERVAÇÕES
 - Foram verificadas a sintaxe dos arquivos JavaScript, a leitura do HTML, a presença dos principais arquivos visuais e a integridade do ZIP.
 - A conexão real com o Redis da sua conta Vercel e o funcionamento em produção ainda precisam ser conferidos após o deploy. O ZIP não foi publicado diretamente no seu projeto.
 - As fotos das alternativas podem ser carregadas e trocadas no painel. A batalha inicial vem com os nomes já cadastrados e espaços para inserir as fotos oficiais.
+
+NOTIFICAÇÕES PUSH (NOVO)
+1. O projeto agora usa Web Push com VAPID. A dependência web-push será instalada pela Vercel a partir do package.json.
+2. Na Vercel, em Settings > Environment Variables, configure VAPID_PUBLIC_KEY, VAPID_PRIVATE_KEY e VAPID_SUBJECT. O valor público está no .env.example. O valor privado deve ser copiado da orientação entregue junto com este ZIP e mantido somente como variável secreta na Vercel.
+3. Faça um novo deploy depois de salvar as variáveis.
+4. Entre no Painel ADM > Notificações push e toque em “Ativar notificações neste dispositivo”. Permita as notificações do navegador. Faça isso em cada dispositivo do administrador que deverá receber os alertas.
+5. Os ouvintes podem criar/abrir o perfil da Comunidade e tocar em “ATIVAR AVISOS” para autorizar o recebimento das mensagens enviadas pelo ADM.
+6. O ADM pode enviar título, mensagem e link na área Notificações push. O painel também recebe alertas individuais para novos cadastros, publicações, curtidas, comentários, votos em batalhas e votos em enquetes.
+7. Push exige HTTPS, navegador compatível e permissão concedida. A entrega depende do sistema operacional, navegador e conexão do dispositivo. O servidor só consegue enviar para dispositivos que já se inscreveram.
+
+
+NOTA DE VALIDAÇÃO DESTA VERSÃO
+- O pacote mantém a estrutura funcional e os endpoints existentes.
+- O layout recebeu uma camada final de responsividade para CRM e Comunidade, sem substituir a lógica de cadastro, votos, feed, moderação e push.
+- A validação local não comprova entrega real de push nem conexão com o Redis da Vercel. Esses dois pontos dependem das variáveis de ambiente e de um deploy HTTPS.

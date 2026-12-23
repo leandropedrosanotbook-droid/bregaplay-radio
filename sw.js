@@ -1,4 +1,4 @@
-const CACHE = 'bregaplay-v7-social-push';
+const CACHE = 'bregaplay-v8-final-layout';
 const SHELL = ['/', '/img/bg.jpg', '/img/brand-header-upload.png', '/img/logo-novo.png', '/img/header-comunidade-recife-clean.jpg', '/icons/icon-192.png', '/icons/icon-512.png'];
 
 self.addEventListener('install', (e) => {
