@@ -652,6 +652,90 @@ header.community-header .menu{top:14px!important;left:14px!important;z-index:6!i
 }
 </style>
 
+
+<style id="bregaplay-desktop-rebuild-2026">
+/* BregaPlay desktop rebuild: true wide-screen composition, mobile rules remain below 760px */
+@media (min-width: 1200px) {
+  html, body { width:100%; min-height:100%; }
+  body { overflow-x:hidden; }
+  .app { width:min(100%, 1540px)!important; max-width:1540px!important; margin:0 auto!important; overflow:visible!important; min-height:100vh; padding-bottom:110px!important; }
+  header { height:clamp(270px,22vw,360px)!important; }
+  .now { width:min(86%,1180px)!important; height:205px!important; min-height:205px!important; }
+  .grid { width:min(76%,980px)!important; }
+  nav { width:min(100%,1540px)!important; }
+  .view { max-width:1180px!important; }
+  #v-comunidade.community-view { max-width:1500px!important; padding:0 38px 120px!important; grid-template-columns:minmax(0,1fr) 370px!important; column-gap:28px!important; }
+  #v-comunidade .cm-social-nav { padding:13px 28px!important; }
+  #v-comunidade .cm-head { min-height:170px!important; padding:30px 42px!important; }
+  #v-comunidade .cm-title { font-size:42px!important; }
+  #v-comunidade .cm-sub { font-size:14px!important; }
+  #v-comunidade .cm-profile { padding:16px 20px!important; }
+  #v-comunidade .cm-compose { padding:20px 24px!important; }
+  #v-comunidade .cm-compose textarea { min-height:90px!important; font-size:14px!important; }
+  #v-comunidade .cm-section { margin-bottom:18px!important; }
+  #v-comunidade .cm-card { padding:20px!important; }
+  #v-comunidade .cm-post { padding:20px!important; margin-bottom:16px!important; }
+  #v-comunidade .cm-post-text { font-size:15px!important; }
+  #v-comunidade .cm-section-head h3 { font-size:19px!important; }
+  #v-comunidade .cm-options { gap:12px!important; }
+  #v-comunidade .cm-option-photo { aspect-ratio:1.25/1!important; }
+}
+@media (min-width: 761px) {
+  /* The player remains centered, but the admin becomes a full-viewport workspace. */
+  #adm { padding:0!important; overflow:auto!important; background:#050d1c!important; }
+  #adm .crm-shell { width:100%!important; max-width:none!important; min-height:100vh!important; margin:0!important; border:0!important; box-shadow:none!important; display:flex; flex-direction:column; }
+  #adm .crm-topbar { position:sticky!important; top:0!important; min-height:78px!important; padding:12px clamp(22px,2.4vw,42px)!important; flex:none; }
+  #adm .crm-layout { flex:1; width:100%!important; max-width:none!important; min-height:calc(100vh - 78px)!important; grid-template-columns:252px minmax(0,1fr)!important; align-items:stretch!important; }
+  #adm .crm-sidebar { position:sticky!important; top:78px!important; height:calc(100vh - 78px)!important; min-height:calc(100vh - 78px)!important; overflow-y:auto!important; padding:24px 15px!important; }
+  #adm .crm-main { width:100%!important; max-width:none!important; min-width:0!important; margin:0!important; padding:clamp(24px,2.2vw,42px) clamp(24px,3vw,54px) 48px!important; }
+  #adm .crm-heading { max-width:none!important; margin-bottom:26px!important; }
+  #adm .crm-heading h3 { font-size:clamp(28px,2vw,36px)!important; }
+  #adm .crm-stats { grid-template-columns:repeat(4,minmax(170px,1fr))!important; gap:16px!important; margin:24px 0!important; }
+  #adm .crm-stat { min-height:132px!important; padding:20px!important; }
+  #adm .crm-stat b { font-size:34px!important; }
+  #adm .crm-dashboard-grid { grid-template-columns:minmax(0,1.55fr) minmax(330px,.9fr)!important; gap:18px!important; margin:18px 0!important; }
+  #adm .crm-dashboard-bottom { grid-template-columns:repeat(2,minmax(0,1fr))!important; gap:18px!important; }
+  #adm .crm-panel { padding:22px!important; margin:0 0 18px!important; min-width:0; }
+  #adm .crm-bars { height:230px!important; gap:16px!important; }
+  #adm .crm-bar-col i { width:min(34px,70%)!important; }
+  #adm .crm-user { padding:18px!important; margin:0 0 12px!important; }
+  #adm .crm-user-head { gap:14px!important; }
+  #adm .crm-user-head img, #adm .crm-user-avatar { width:54px!important; height:54px!important; }
+  #adm .crm-user-meta b { font-size:15px!important; }
+  #adm .crm-user-meta small { font-size:12px!important; }
+  #adm .crm-option-row { grid-template-columns:112px minmax(0,1fr) auto!important; padding:13px!important; gap:14px!important; }
+  #adm .crm-photo-box img, #adm .crm-photo-empty { width:108px!important; height:78px!important; }
+  #adm .crm-edit-grid { grid-template-columns:repeat(2,minmax(0,1fr))!important; gap:12px!important; }
+  #adm .crm-editor input, #adm .crm-editor textarea, #adm .crm-editor select { min-height:44px; font-size:13px!important; }
+  #adm .crm-search { max-width:620px!important; min-height:46px!important; }
+  #adm .bp-push-panel { max-width:none!important; padding:26px!important; }
+}
+@media (min-width: 1500px) {
+  #adm .crm-layout { grid-template-columns:270px minmax(0,1fr)!important; }
+  #adm .crm-main { padding-left:clamp(42px,4vw,76px)!important; padding-right:clamp(42px,4vw,76px)!important; }
+  #adm .crm-dashboard-grid { grid-template-columns:minmax(0,1.7fr) minmax(390px,.9fr)!important; }
+  #v-comunidade.community-view { max-width:1600px!important; grid-template-columns:minmax(0,1fr) 400px!important; gap:18px 34px!important; }
+}
+@media (min-width: 761px) and (max-width: 1100px) {
+  #adm .crm-layout { grid-template-columns:205px minmax(0,1fr)!important; }
+  #adm .crm-main { padding:22px 20px!important; }
+  #adm .crm-stats { grid-template-columns:repeat(2,minmax(0,1fr))!important; }
+  #adm .crm-dashboard-grid, #adm .crm-dashboard-bottom { grid-template-columns:1fr!important; }
+  #v-comunidade.community-view { grid-template-columns:minmax(0,1fr) 280px!important; padding-left:14px!important; padding-right:14px!important; gap:12px!important; }
+}
+@media (max-width:760px) {
+  /* Keep the compact mobile experience; desktop overrides never leak into it. */
+  #adm .crm-shell { width:100%!important; }
+  #adm .crm-layout { grid-template-columns:1fr!important; }
+  #adm .crm-sidebar { position:sticky!important; top:0!important; height:auto!important; min-height:0!important; }
+  #adm .crm-main { width:100%!important; max-width:none!important; padding:19px 13px!important; }
+  #adm .crm-stats { grid-template-columns:repeat(2,minmax(0,1fr))!important; }
+  #adm .crm-dashboard-grid, #adm .crm-dashboard-bottom { grid-template-columns:1fr!important; }
+  #v-comunidade.community-view { grid-template-columns:minmax(0,1fr)!important; padding:20px 13px 140px!important; }
+  #v-comunidade #cmBattleSection, #v-comunidade #cmPollSection, #v-comunidade #cmFeedSection, #v-comunidade #cmRankingSection { grid-column:1!important; grid-row:auto!important; }
+}
+</style>
+
 </head>
 <body>
 <div class="app" id="app">
